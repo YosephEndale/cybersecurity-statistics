@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 6: statistical independence, contingency tables and the chi-square test.">
+<title>Homework 6 — Statistical Independence</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --hw-accent: #9a6547;
+  --hw-border: #ded8ce;
+  --hw-muted: #77736d;
+  --hw-panel: #f8f6f1;
+}
+
+.hwIntro {
+  max-width: 850px;
+  margin-bottom: 38px;
+}
+
+.hwSection {
+  margin-top: 64px;
+}
+
+.hwSectionHeading {
+  margin-bottom: 24px;
+}
+
+.hwSectionHeading .overline {
+  margin-bottom: 8px;
+}
+
+.hwCard {
+  border: 1px solid var(--hw-border);
+  padding: 24px;
+  margin: 22px 0;
+  background: var(--hw-panel);
+}
+
+.hwCard h3 {
+  margin-top: 0;
+}
+
+.hwFormula {
+  overflow-x: auto;
+  padding: 16px;
+  margin: 16px 0;
+  background: white;
+  border-left: 3px solid var(--hw-accent);
+  font-family: Georgia, serif;
+  line-height: 1.9;
+}
+
+.hwNote {
+  border-left: 3px solid var(--hw-accent);
+  padding: 12px 16px;
+  margin: 18px 0;
+  background: white;
+  line-height: 1.6;
+}
+
+.hwGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hwControl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.hwControl label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hwControl textarea {
+  width: 100%;
+  min-height: 260px;
+  padding: 12px;
+  border: 1px solid var(--hw-border);
+  background: white;
+  font: 0.84rem/1.5 monospace;
+  resize: vertical;
+}
+
+.hwButton {
+  display: inline-block;
+  border: 1px solid var(--hw-accent);
+  background: var(--hw-accent);
+  color: white;
+  padding: 11px 18px;
+  margin-top: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.hwButton:hover {
+  opacity: 0.88;
+}
+
+.hwResults {
+  overflow-x: auto;
+  margin-top: 22px;
+}
+
+.hwResults table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hwResults th,
+.hwResults td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--hw-border);
+  white-space: nowrap;
+}
+
+.hwResults th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hwStatGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hwStat {
+  border: 1px solid var(--hw-border);
+  padding: 16px;
+  background: white;
+}
+
+.hwStat span {
+  display: block;
+  color: var(--hw-muted);
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.hwStat strong {
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.hwSmall {
+  font-size: 0.88rem;
+  color: var(--hw-muted);
+  line-height: 1.6;
+}
+
+.hwList li {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.hwConclusion {
+  padding: 24px;
+  background: var(--hw-panel);
+  border: 1px solid var(--hw-border);
+  margin: 24px 0;
+}
+
+.hwStatus {
+  font-weight: 600;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--hw-border);
+  margin-top: 18px;
+}
+
+.hwError {
+  color: #a13d32;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .hwGrid,
+  .hwStatGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hwCard {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="siteRail" aria-label="Course navigation">
+
+<a href="index.html" class="railIdentity" aria-label="Cybersecurity Statistics home">
+  <span class="railMark">S<span class="markSlash">/</span>C</span>
+  <span class="railName">CYBERSECURITY<br>STATISTICS</span>
+</a>
+
+<div class="railDivider"></div>
+<div class="railEyebrow">MSc CYBERSECURITY<br>STATISTICS COURSE</div>
+
+<nav class="railNav" aria-label="Main navigation">
+
+  <a href="index.html">
+    <span class="railNum">00</span> Overview
+  </a>
+
+  <a href="homework1.html">
+    <span class="railNum">01</span> Homework 1
+  </a>
+
+  <a href="homework2.html">
+    <span class="railNum">02</span> Homework 2
+  </a>
+
+  <a href="homework2-0.html">
+    <span class="railNum">2.0</span> Homework 2.0
+  </a>
+
+  <a href="homework4.html">
+    <span class="railNum">04</span> Homework 4
+  </a>
+
+  <a href="homework4-0.html">
+    <span class="railNum">4.0</span> Homework 4.0
+  </a>
+
+  <a href="homework5.html">
+    <span class="railNum">05</span> Homework 5
+  </a>
+
+  <a class="isCurrent" href="homework6.html">
+    <span class="railNum">06</span> Homework 6
+  </a>
+
+</nav>
+
+<div class="railFoot">
+  <span class="railDot" aria-hidden="true"></span>
+  COURSEWORK / 2026<br>
+  STATISTICAL INDEPENDENCE
+</div>
+
+</header>
+
+
+<main class="wrap">
+
+<div class="documentHeader">
+  <span>HOMEWORK / 06</span>
+  <span>MSc CYBERSECURITY · STATISTICS</span>
+</div>
+
+
+<!-- INTRODUCTION -->
+
+<section class="hwIntro">
+
+  <p class="overline">Probability / contingency tables / hypothesis testing</p>
+
+  <h1>
+    Statistical <em>independence</em><span class="period">.</span>
+  </h1>
+
+  <p class="lead">
+    This assignment investigates the statistical relationship
+    between two categorical variables. A contingency table is
+    constructed from a bivariate dataset, and the chi-square
+    test of independence is used to determine whether the
+    observed variables are statistically associated.
+  </p>
+</section>
+
+
+<!-- EXERCISE 1 -->
+
+<section class="hwSection">
+
+  <div class="hwSectionHeading">
+    <p class="overline">Exercise 1 / Statistical independence</p>
+    <h2>Contingency tables and the chi-square test</h2>
+  </div>
+
+
+  <!-- THEORY -->
+
+  <div class="hwCard">
+
+    <h3>1.1 Theoretical background</h3>
+
+    <p>
+      Statistical independence describes a situation in which
+      knowing the value of one variable provides no information
+      about the value of another variable.
+    </p>
+
+    <p>
+      In probability theory, two events A and B are independent
+      when the probability of their intersection equals the
+      product of their individual probabilities:
+    </p>
+
+    <div class="hwFormula">
+      P(A ∩ B) = P(A) × P(B)
+    </div>
+
+    <p>
+      Equivalently, when P(A) is greater than zero:
+    </p>
+
+    <div class="hwFormula">
+      P(B | A) = P(B)
+    </div>
+
+    <p>
+      In statistics, independence can be investigated using
+      observations from a sample. For two categorical variables,
+      a contingency table summarises how frequently each
+      combination of categories occurs.
+    </p>
+
+    <p>
+      If the variables are independent, the conditional
+      distribution of one variable should be the same for
+      every category of the other variable.
+    </p>
+
+  </div>
+
+
+  <!-- DATASET -->
+
+  <div class="hwCard">
+
+    <h3>1.2 Dataset and research question</h3>
+
+    <p>
+      To investigate statistical independence in a cybersecurity
+      context, consider two categorical variables:
+    </p>
+
+    <ul class="hwList">
+      <li>
+        <strong>MFA status:</strong> whether multi-factor
+        authentication is enabled on an account.
+      </li>
+
+      <li>
+        <strong>Account outcome:</strong> whether the account
+        was compromised.
+      </li>
+    </ul>
+
+    <p>
+      The example dataset contains 200 simulated account
+      observations. The objective is to investigate whether
+      MFA status and account compromise are statistically
+      independent.
+    </p>
+
+    <div class="hwNote">
+      <strong>Data note:</strong> These observations are simulated
+      for educational purposes. They are not real cybersecurity
+      incident records, and the results should not be interpreted
+      as empirical evidence about the effectiveness of MFA.
+    </div>
+
+    <h4>Research hypotheses</h4>
+
+    <div class="hwFormula">
+      H<sub>0</sub>: MFA status and account outcome are independent.<br>
+      H<sub>1</sub>: MFA status and account outcome are dependent.
+    </div>
+
+    <p>
+      The significance level is set to α = 0.05. The chi-square
+      test will determine whether the observed differences
+      between the categories are sufficiently large to reject
+      the independence hypothesis.
+    </p>
+
+  </div>
+
+
+  <!-- INTERACTIVE DATASET -->
+
+  <div class="hwCard">
+
+    <h3>1.3 Dataset input and programmatic construction</h3>
+
+    <p>
+      The dataset below contains one observation per line.
+      Each row has two categorical values separated by a comma.
+      You can edit the data or paste another bivariate dataset
+      using the same format.
+    </p>
+
+    <div class="hwControl">
+
+      <label for="datasetInput">
+        Bivariate dataset (Variable X, Variable Y)
+      </label>
+
+      <textarea id="datasetInput" spellcheck="false"></textarea>
+
+    </div>
+
+    <p class="hwSmall">
+      Format example:<br>
+      MFA,Outcome<br>
+      Enabled,Compromised<br>
+      Enabled,Not compromised<br>
+      Disabled,Compromised
+    </p>
+
+    <button class="hwButton" id="calculateButton">
+      Construct table and calculate
+    </button>
+
+    <button class="hwButton" id="resetButton" type="button">
+      Restore example dataset
+    </button>
+
+    <p id="inputMessage" class="hwSmall" aria-live="polite">
+      The example dataset is ready.
+    </p>
+
+  </div>
+
+
+  <!-- CONTINGENCY TABLE -->
+
+  <div class="hwCard">
+
+    <h3>1.4 Contingency table: observed and expected frequencies</h3>
+
+    <p>
+      The contingency table displays the observed frequency
+      for every combination of the two variables. The expected
+      frequencies represent the counts that would be expected
+      if the variables were independent.
+    </p>
+
+    <div class="hwResults">
+
+      <table id="contingencyTable">
+
+        <thead>
+          <tr>
+            <th>Variable X / Variable Y</th>
+            <th>Compromised</th>
+            <th>Not compromised</th>
+            <th>Row total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="4">Calculate the dataset to construct the table.</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p class="hwSmall">
+      The table is generated automatically from the dataset.
+      The expected counts are calculated under the null
+      hypothesis of independence.
+    </p>
+
+  </div>
+
+
+  <!-- FREQUENCIES -->
+
+  <div class="hwCard">
+
+    <h3>1.5 Joint, marginal and conditional frequencies</h3>
+
+    <h4>Joint frequencies</h4>
+
+    <p>
+      A joint frequency is the proportion of all observations
+      belonging to a particular combination of categories.
+      It is calculated by dividing each cell count by the
+      total sample size.
+    </p>
+
+    <div class="hwFormula">
+      f(X = x, Y = y) = n<sub>xy</sub> / N
+    </div>
+
+    <h4>Marginal frequencies</h4>
+
+    <p>
+      Marginal frequencies describe the distribution of
+      each variable independently of the other variable.
+      They are calculated from the row and column totals.
+    </p>
+
+    <div class="hwFormula">
+      f(X = x) = n<sub>x</sub> / N<br>
+      f(Y = y) = n<sub>y</sub> / N
+    </div>
+
+    <h4>Conditional frequencies</h4>
+
+    <p>
+      Conditional frequencies describe the distribution
+      of one variable within a particular category of
+      the other variable.
+    </p>
+
+    <div class="hwFormula">
+      f(Y = y | X = x) = n<sub>xy</sub> / n<sub>x</sub>
+    </div>
+
+    <p>
+      If X and Y are independent, the conditional frequency
+      of Y should be approximately equal across the different
+      categories of X.
+    </p>
+
+    <h4>Calculated frequencies</h4>
+
+    <div class="hwResults">
+
+      <table id="frequencyTable">
+
+        <thead>
+          <tr>
+            <th>Variable X</th>
+            <th>Variable Y</th>
+            <th>Observed count</th>
+            <th>Joint frequency</th>
+            <th>P(Y | X)</th>
+            <th>P(X | Y)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="6">Calculate the dataset to display frequencies.</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <h4>Marginal frequency summary</h4>
+
+    <div class="hwResults">
+
+      <table id="marginalTable">
+
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>Category</th>
+            <th>Frequency</th>
+            <th>Relative frequency</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="4">Calculate the dataset to display marginal frequencies.</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- CHI SQUARE -->
+
+  <div class="hwCard">
+
+    <h3>1.6 Expected frequencies and chi-square statistic</h3>
+
+    <p>
+      Under the assumption of independence, the expected
+      frequency in each cell is calculated using the product
+      of the corresponding row and column totals, divided
+      by the total number of observations.
+    </p>
+
+    <div class="hwFormula">
+      E<sub>ij</sub> =
+      (Row total<sub>i</sub> × Column total<sub>j</sub>) / N
+    </div>
+
+    <p>
+      The chi-square statistic measures the difference
+      between observed and expected frequencies:
+    </p>
+
+    <div class="hwFormula">
+      χ² = Σ [(O<sub>ij</sub> − E<sub>ij</sub>)² / E<sub>ij</sub>]
+    </div>
+
+    <p>
+      The degrees of freedom are calculated as:
+    </p>
+
+    <div class="hwFormula">
+      df = (r − 1)(c − 1)
+    </div>
+
+    <p>
+      where r is the number of rows and c is the number
+      of columns in the contingency table.
+    </p>
+
+    <div class="hwStatGrid">
+
+      <div class="hwStat">
+        <span>Chi-square statistic</span>
+        <strong id="chiValue">—</strong>
+      </div>
+
+      <div class="hwStat">
+        <span>Degrees of freedom</span>
+        <strong id="dfValue">—</strong>
+      </div>
+
+      <div class="hwStat">
+        <span>p-value</span>
+        <strong id="pValue">—</strong>
+      </div>
+
+    </div>
+
+    <div class="hwStatGrid">
+
+      <div class="hwStat">
+        <span>Observations</span>
+        <strong id="sampleSize">—</strong>
+      </div>
+
+      <div class="hwStat">
+        <span>Significance level</span>
+        <strong>0.05</strong>
+      </div>
+
+      <div class="hwStat">
+        <span>Decision</span>
+        <strong id="testDecision">—</strong>
+      </div>
+
+    </div>
+
+    <div id="testInterpretation" class="hwStatus">
+      Run the calculation to display the test interpretation.
+    </div>
+
+    <p class="hwSmall" id="expectedWarning"></p>
+
+  </div>
+
+
+  <!-- INTERPRETATION -->
+
+  <div class="hwCard">
+
+    <h3>1.7 Interpretation of the example</h3>
+
+    <p>
+      In the simulated dataset, 100 accounts have MFA enabled
+      and 100 accounts do not have MFA enabled.
+    </p>
+
+    <p>
+      Among the accounts with MFA enabled, 12 out of 100
+      are compromised. Among the accounts without MFA,
+      30 out of 100 are compromised.
+    </p>
+
+    <p>
+      Therefore, the observed conditional proportions are:
+    </p>
+
+    <div class="hwFormula">
+      P(Compromised | MFA enabled) = 12 / 100 = 0.12<br>
+      P(Compromised | MFA disabled) = 30 / 100 = 0.30
+    </div>
+
+    <p>
+      These proportions suggest an association between MFA
+      status and account outcome in this simulated sample.
+      The chi-square test evaluates whether the difference
+      is statistically significant.
+    </p>
+
+    <p>
+      Statistical significance does not establish causality.
+      Other variables, such as password strength, user
+      behaviour, attack exposure or security policies,
+      could influence the outcome. Furthermore, the data
+      are simulated rather than collected from real accounts.
+    </p>
+
+    <div class="hwNote">
+      <strong>Interpretation:</strong> A statistically
+      significant result provides evidence against
+      independence in the observed data. It does not prove
+      that one variable causes the other.
+    </div>
+
+  </div>
+
+
+  <!-- CONCLUSION -->
+
+  <div class="hwConclusion">
+
+    <h3>1.8 Conclusion</h3>
+
+    <p>
+      This exercise demonstrates how statistical independence
+      can be investigated using a bivariate categorical dataset.
+      The contingency table provides a structured representation
+      of the joint distribution, while marginal and conditional
+      frequencies describe the individual and conditional
+      distributions of the variables.
+    </p>
+
+    <p>
+      The chi-square test compares observed frequencies with
+      the frequencies expected under independence. A small
+      p-value indicates that the observed differences would
+      be unlikely if the variables were independent.
+    </p>
+
+    <p>
+      The analysis also highlights an important distinction:
+      statistical association is not the same as causation.
+      A significant relationship between two variables does
+      not, by itself, explain why that relationship exists.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <span>STATISTICS · MSc CYBERSECURITY</span>
+    <span>HOMEWORK 06</span>
+  </div>
+</footer>
+
+
+<script>
+
+/* =========================================================
+   HOMEWORK 6
+   STATISTICAL INDEPENDENCE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. CREATE THE EXAMPLE DATASET
+
+   12: MFA enabled and compromised
+   88: MFA enabled and not compromised
+   30: MFA disabled and compromised
+   70: MFA disabled and not compromised
+
+   Total = 200 observations
+--------------------------------------------------------- */
+
+function createExampleDataset() {
+
+  const records = [];
+
+  function addRecords(mfa, outcome, count) {
+
+    for (let i = 0; i < count; i++) {
+
+      records.push([mfa, outcome]);
+
+    }
+
+  }
+
+  addRecords("Enabled", "Compromised", 12);
+  addRecords("Enabled", "Not compromised", 88);
+  addRecords("Disabled", "Compromised", 30);
+  addRecords("Disabled", "Not compromised", 70);
+
+  return records;
+
+}
+
+
+function datasetToText(records) {
+
+  return "MFA,Outcome\n" +
+    records.map(row => row.join(",")).join("\n");
+
+}
+
+
+const exampleDataset = createExampleDataset();
+
+
+/* ---------------------------------------------------------
+   2. PARSE THE DATASET
+--------------------------------------------------------- */
+
+function parseDataset(text) {
+
+  const lines = text
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line.length > 0);
+
+  if (lines.length === 0) {
+    throw new Error("The dataset is empty.");
+  }
+
+  const records = [];
+
+  for (let i = 0; i < lines.length; i++) {
+
+    const parts = lines[i].split(",");
+
+    if (parts.length !== 2) {
+
+      throw new Error(
+        "Invalid format on line " + (i + 1) +
+        ". Each line must contain exactly two values separated by a comma."
+      );
+
+    }
+
+    const x = parts[0].trim();
+    const y = parts[1].trim();
+
+    /*
+      Ignore an optional header row.
+    */
+
+    if (
+      i === 0 &&
+      x.toLowerCase() === "mfa" &&
+      y.toLowerCase() === "outcome"
+    ) {
+      continue;
+    }
+
+    if (!x || !y) {
+
+      throw new Error(
+        "Empty category found on line " + (i + 1) + "."
+      );
+
+    }
+
+    records.push([x, y]);
+
+  }
+
+  if (records.length === 0) {
+    throw new Error("No observations were found.");
+  }
+
+  return records;
+
+}
+
+
+/* ---------------------------------------------------------
+   3. CONSTRUCT THE CONTINGENCY TABLE
+--------------------------------------------------------- */
+
+function constructContingencyTable(records) {
+
+  const rowCategories = [];
+  const columnCategories = [];
+
+  records.forEach(([x, y]) => {
+
+    if (!rowCategories.includes(x)) {
+      rowCategories.push(x);
+    }
+
+    if (!columnCategories.includes(y)) {
+      columnCategories.push(y);
+    }
+
+  });
+
+
+  const rowTotals = {};
+  const columnTotals = {};
+  const counts = {};
+
+  rowCategories.forEach(x => {
+
+    rowTotals[x] = 0;
+    counts[x] = {};
+
+    columnCategories.forEach(y => {
+      counts[x][y] = 0;
+    });
+
+  });
+
+
+  columnCategories.forEach(y => {
+    columnTotals[y] = 0;
+  });
+
+
+  records.forEach(([x, y]) => {
+
+    counts[x][y]++;
+
+    rowTotals[x]++;
+    columnTotals[y]++;
+
+  });
+
+
+  return {
+    records,
+    rowCategories,
+    columnCategories,
+    rowTotals,
+    columnTotals,
+    counts,
+    total: records.length
+  };
+
+}
+
+
+/* ---------------------------------------------------------
+   4. CALCULATE EXPECTED FREQUENCIES
+--------------------------------------------------------- */
+
+function calculateExpected(table, x, y) {
+
+  return (
+    table.rowTotals[x] *
+    table.columnTotals[y]
+  ) / table.total;
+
+}
+
+
+/* ---------------------------------------------------------
+   5. CHI-SQUARE DISTRIBUTION
+   Regularized upper incomplete gamma function
+
+   This is used to calculate the p-value without
+   an external JavaScript library.
+--------------------------------------------------------- */
+
+
+/* Log gamma using the Lanczos approximation */
+
+function logGamma(z) {
+
+  const coefficients = [
+    676.5203681218851,
+    -1259.1392167224028,
+    771.3234287776531,
+    -176.6150291621406,
+    12.507343278686905,
+    -0.13857109526572012,
+    9.9843695780195716e-6,
+    1.5056327351493116e-7
+  ];
+
+  if (z < 0.5) {
+
+    return Math.log(Math.PI) -
+      Math.log(Math.sin(Math.PI * z)) -
+      logGamma(1 - z);
+
+  }
+
+  z -= 1;
+
+  let x = 0.99999999999980993;
+
+  for (let i = 0; i < coefficients.length; i++) {
+
+    x += coefficients[i] / (z + i + 1);
+
+  }
+
+  const t = z + coefficients.length - 0.5;
+
+  return (
+    0.5 * Math.log(2 * Math.PI) +
+    (z + 0.5) * Math.log(t) -
+    t +
+    Math.log(x)
+  );
+
+}
+
+
+/* Lower incomplete gamma series */
+
+function gammaSeries(a, x) {
+
+  const maxIterations = 1000;
+  const epsilon = 1e-14;
+
+  let sum = 1 / a;
+  let term = sum;
+  let ap = a;
+
+  for (let n = 1; n <= maxIterations; n++) {
+
+    ap += 1;
+
+    term *= x / ap;
+
+    sum += term;
+
+    if (Math.abs(term) < Math.abs(sum) * epsilon) {
+      break;
+    }
+
+  }
+
+  return sum * Math.exp(
+    -x + a * Math.log(x) - logGamma(a)
+  );
+
+}
+
+
+/* Upper incomplete gamma continued fraction */
+
+function gammaContinuedFraction(a, x) {
+
+  const maxIterations = 1000;
+  const epsilon = 1e-14;
+  const tiny = 1e-300;
+
+  let b = x + 1 - a;
+
+  let c = 1 / tiny;
+  let d = 1 / b;
+
+  let h = d;
+
+  for (let i = 1; i <= maxIterations; i++) {
+
+    const an = -i * (i - a);
+
+    b += 2;
+
+    d = an * d + b;
+
+    if (Math.abs(d) < tiny) {
+      d = tiny;
+    }
+
+    c = b + an / c;
+
+    if (Math.abs(c) < tiny) {
+      c = tiny;
+    }
+
+    d = 1 / d;
+
+    const delta = d * c;
+
+    h *= delta;
+
+    if (Math.abs(delta - 1) < epsilon) {
+      break;
+    }
+
+  }
+
+  return h * Math.exp(
+    -x + a * Math.log(x) - logGamma(a)
+  );
+
+}
+
+
+/* Regularized upper incomplete gamma Q(a, x) */
+
+function regularizedGammaQ(a, x) {
+
+  if (x < 0 || a <= 0) {
+    return NaN;
+  }
+
+  if (x === 0) {
+    return 1;
+  }
+
+  if (x < a + 1) {
+
+    return 1 - gammaSeries(a, x);
+
+  }
+
+  return gammaContinuedFraction(a, x);
+
+}
+
+
+/* Chi-square survival probability */
+
+function chiSquarePValue(chiSquare, degreesFreedom) {
+
+  if (degreesFreedom <= 0) {
+    return NaN;
+  }
+
+  return regularizedGammaQ(
+    degreesFreedom / 2,
+    chiSquare / 2
+  );
+
+}
+
+
+/* ---------------------------------------------------------
+   6. CALCULATE CHI-SQUARE STATISTIC
+--------------------------------------------------------- */
+
+function calculateChiSquare(table) {
+
+  let chiSquare = 0;
+
+  const expectedValues = [];
+
+  table.rowCategories.forEach(x => {
+
+    table.columnCategories.forEach(y => {
+
+      const observed = table.counts[x][y];
+
+      const expected = calculateExpected(table, x, y);
+
+      expectedValues.push(expected);
+
+      if (expected > 0) {
+
+        chiSquare +=
+          Math.pow(observed - expected, 2) / expected;
+
+      }
+
+    });
+
+  });
+
+
+  const degreesFreedom =
+    (table.rowCategories.length - 1) *
+    (table.columnCategories.length - 1);
+
+
+  const pValue = chiSquarePValue(
+    chiSquare,
+    degreesFreedom
+  );
+
+
+  const minimumExpected = Math.min(...expectedValues);
+
+  return {
+    chiSquare,
+    degreesFreedom,
+    pValue,
+    minimumExpected,
+    expectedValues
+  };
+
+}
+
+
+/* ---------------------------------------------------------
+   7. DISPLAY CONTINGENCY TABLE
+--------------------------------------------------------- */
+
+function displayContingencyTable(table) {
+
+  let html = "";
+
+  table.rowCategories.forEach(x => {
+
+    html += "<tr>";
+
+    html += `<td>${escapeHTML(x)}</td>`;
+
+    table.columnCategories.forEach(y => {
+
+      const observed = table.counts[x][y];
+
+      const expected = calculateExpected(table, x, y);
+
+      html += `
+        <td>
+          <strong>${observed}</strong>
+          <br>
+          <span class="hwSmall">
+            Expected: ${expected.toFixed(2)}
+          </span>
+        </td>
+      `;
+
+    });
+
+    html += `<td><strong>${table.rowTotals[x]}</strong></td>`;
+
+    html += "</tr>";
+
+  });
+
+
+  html += "<tr><th>Column total</th>";
+
+  table.columnCategories.forEach(y => {
+
+    html += `<th>${table.columnTotals[y]}</th>`;
+
+  });
+
+  html += `<th>${table.total}</th></tr>`;
+
+
+  document.querySelector("#contingencyTable tbody").innerHTML = html;
+
+}
+
+
+/* ---------------------------------------------------------
+   8. DISPLAY JOINT AND CONDITIONAL FREQUENCIES
+--------------------------------------------------------- */
+
+function displayFrequencies(table) {
+
+  let html = "";
+
+  table.rowCategories.forEach(x => {
+
+    table.columnCategories.forEach(y => {
+
+      const observed = table.counts[x][y];
+
+      const joint = observed / table.total;
+
+      const conditionalYGivenX =
+        observed / table.rowTotals[x];
+
+      const conditionalXGivenY =
+        observed / table.columnTotals[y];
+
+      html += `
+        <tr>
+          <td>${escapeHTML(x)}</td>
+          <td>${escapeHTML(y)}</td>
+          <td>${observed}</td>
+          <td>${joint.toFixed(4)}</td>
+          <td>${(conditionalYGivenX * 100).toFixed(2)}%</td>
+          <td>${(conditionalXGivenY * 100).toFixed(2)}%</td>
+        </tr>
+      `;
+
+    });
+
+  });
+
+
+  document.querySelector("#frequencyTable tbody").innerHTML = html;
+
+}
+
+
+/* ---------------------------------------------------------
+   9. DISPLAY MARGINAL FREQUENCIES
+--------------------------------------------------------- */
+
+function displayMarginals(table) {
+
+  let html = "";
+
+  table.rowCategories.forEach(x => {
+
+    const count = table.rowTotals[x];
+
+    html += `
+      <tr>
+        <td>X</td>
+        <td>${escapeHTML(x)}</td>
+        <td>${count}</td>
+        <td>${(count / table.total * 100).toFixed(2)}%</td>
+      </tr>
+    `;
+
+  });
+
+
+  table.columnCategories.forEach(y => {
+
+    const count = table.columnTotals[y];
+
+    html += `
+      <tr>
+        <td>Y</td>
+        <td>${escapeHTML(y)}</td>
+        <td>${count}</td>
+        <td>${(count / table.total * 100).toFixed(2)}%</td>
+      </tr>
+    `;
+
+  });
+
+
+  document.querySelector("#marginalTable tbody").innerHTML = html;
+
+}
+
+
+/* ---------------------------------------------------------
+   10. DISPLAY CHI-SQUARE RESULTS
+--------------------------------------------------------- */
+
+function displayTestResults(table, result) {
+
+  document.getElementById("chiValue").textContent =
+    result.chiSquare.toFixed(5);
+
+  document.getElementById("dfValue").textContent =
+    result.degreesFreedom;
+
+  document.getElementById("pValue").textContent =
+    result.pValue.toFixed(8);
+
+  document.getElementById("sampleSize").textContent =
+    table.total;
+
+
+  const alpha = 0.05;
+
+  const reject = result.pValue < alpha;
+
+  document.getElementById("testDecision").textContent =
+    reject ? "Reject H₀" : "Do not reject H₀";
+
+
+  const interpretation = reject
+
+    ? "The p-value is below 0.05. Reject the null hypothesis " +
+      "of independence. The data provide statistically " +
+      "significant evidence of an association between the variables."
+
+    : "The p-value is at least 0.05. Do not reject the null " +
+      "hypothesis. The sample does not provide sufficient " +
+      "evidence of an association between the variables.";
+
+
+  document.getElementById("testInterpretation").textContent =
+    interpretation;
+
+
+  const warning = result.minimumExpected < 5
+
+    ? "Warning: at least one expected cell frequency is below 5. " +
+      "The chi-square approximation may be unreliable. Consider " +
+      "combining suitable categories or using an exact test."
+
+    : "All expected cell frequencies are at least 5. " +
+      "The usual expected-frequency guideline for the chi-square " +
+      "approximation is satisfied.";
+
+
+  document.getElementById("expectedWarning").textContent = warning;
+
+}
+
+
+/* ---------------------------------------------------------
+   11. ESCAPE HTML
+--------------------------------------------------------- */
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, character => {
+
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return replacements[character];
+
+  });
+
+}
+
+
+/* ---------------------------------------------------------
+   12. RUN COMPLETE ANALYSIS
+--------------------------------------------------------- */
+
+function runAnalysis() {
+
+  const message = document.getElementById("inputMessage");
+
+  try {
+
+    const input = document.getElementById("datasetInput").value;
+
+    const records = parseDataset(input);
+
+    const table = constructContingencyTable(records);
+
+    const result = calculateChiSquare(table);
+
+
+    displayContingencyTable(table);
+
+    displayFrequencies(table);
+
+    displayMarginals(table);
+
+    displayTestResults(table, result);
+
+
+    message.textContent =
+      "Analysis completed successfully: " +
+      table.total + " observations, " +
+      table.rowCategories.length + " X categories and " +
+      table.columnCategories.length + " Y categories.";
+
+    message.classList.remove("hwError");
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+    message.classList.add("hwError");
+
+  }
+
+}
+
+
+/* ---------------------------------------------------------
+   13. RESET EXAMPLE DATASET
+--------------------------------------------------------- */
+
+function resetDataset() {
+
+  document.getElementById("datasetInput").value =
+    datasetToText(exampleDataset);
+
+  document.getElementById("inputMessage").textContent =
+    "Example dataset restored.";
+
+  document.getElementById("inputMessage")
+    .classList.remove("hwError");
+
+  runAnalysis();
+
+}
+
+
+/* ---------------------------------------------------------
+   14. EVENT LISTENERS AND INITIALIZATION
+--------------------------------------------------------- */
+
+document.getElementById("calculateButton")
+  .addEventListener("click", runAnalysis);
+
+document.getElementById("resetButton")
+  .addEventListener("click", resetDataset);
+
+
+/* Load the example dataset and calculate the results */
+
+resetDataset();
+
+</script>
+
+</body>
+</html>
