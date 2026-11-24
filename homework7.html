@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 7: modes of convergence, the Law of Large Numbers, the Central Limit Theorem and Bayesian statistical inference.">
+<title>Homework 7 — Convergence and Bayesian Inference</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --hw-accent: #9a6547;
+  --hw-border: #ded8ce;
+  --hw-muted: #77736d;
+  --hw-panel: #f8f6f1;
+}
+
+.hwIntro {
+  max-width: 850px;
+  margin-bottom: 38px;
+}
+
+.hwSection {
+  margin-top: 64px;
+}
+
+.hwSectionHeading {
+  margin-bottom: 24px;
+}
+
+.hwCard {
+  border: 1px solid var(--hw-border);
+  padding: 24px;
+  margin: 22px 0;
+  background: var(--hw-panel);
+}
+
+.hwCard h3 {
+  margin-top: 0;
+}
+
+.hwFormula {
+  overflow-x: auto;
+  padding: 16px;
+  margin: 16px 0;
+  background: white;
+  border-left: 3px solid var(--hw-accent);
+  font-family: Georgia, serif;
+  line-height: 2;
+}
+
+.hwNote {
+  border-left: 3px solid var(--hw-accent);
+  padding: 14px 18px;
+  margin: 20px 0;
+  background: white;
+  line-height: 1.7;
+}
+
+.hwTable {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.hwTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hwTable th,
+.hwTable td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--hw-border);
+  vertical-align: top;
+}
+
+.hwTable th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hwList li {
+  margin: 9px 0;
+  line-height: 1.7;
+}
+
+.hwExample {
+  padding: 20px;
+  margin: 20px 0;
+  background: white;
+  border: 1px solid var(--hw-border);
+}
+
+.hwExample h4 {
+  margin-top: 0;
+}
+
+.hwConclusion {
+  padding: 24px;
+  background: var(--hw-panel);
+  border: 1px solid var(--hw-border);
+  margin: 24px 0;
+}
+
+.hwSmall {
+  color: var(--hw-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.hwTag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hw-accent);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .hwCard {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="siteRail" aria-label="Course navigation">
+
+  <a href="index.html" class="railIdentity"
+     aria-label="Cybersecurity Statistics home">
+    <span class="railMark">S<span class="markSlash">/</span>C</span>
+    <span class="railName">CYBERSECURITY<br>STATISTICS</span>
+  </a>
+
+  <div class="railDivider"></div>
+
+  <div class="railEyebrow">
+    MSc CYBERSECURITY<br>STATISTICS COURSE
+  </div>
+
+  <nav class="railNav" aria-label="Main navigation">
+
+    <a href="index.html">
+      <span class="railNum">00</span> Overview
+    </a>
+
+    <a href="homework1.html">
+      <span class="railNum">01</span> Homework 1
+    </a>
+
+    <a href="homework2.html">
+      <span class="railNum">02</span> Homework 2
+    </a>
+
+    <a href="homework2-0.html">
+      <span class="railNum">2.0</span> Homework 2.0
+    </a>
+
+    <a href="homework4.html">
+      <span class="railNum">04</span> Homework 4
+    </a>
+
+    <a href="homework4-0.html">
+      <span class="railNum">4.0</span> Homework 4.0
+    </a>
+
+    <a href="homework5.html">
+      <span class="railNum">05</span> Homework 5
+    </a>
+
+    <a href="homework6.html">
+      <span class="railNum">06</span> Homework 6
+    </a>
+
+    <a class="isCurrent" href="homework7.html">
+      <span class="railNum">07</span> Homework 7
+    </a>
+
+  </nav>
+
+  <div class="railFoot">
+    <span class="railDot" aria-hidden="true"></span>
+    COURSEWORK / 2026<br>
+    CONVERGENCE & BAYESIAN INFERENCE
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <div class="documentHeader">
+    <span>HOMEWORK / 07</span>
+    <span>MSc CYBERSECURITY · STATISTICS</span>
+  </div>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="hwIntro">
+
+    <p class="overline">Probability theory / statistical inference</p>
+
+    <h1>
+      Convergence and <em>Bayesian inference</em><span class="period">.</span>
+    </h1>
+
+    <p class="lead">
+      This assignment examines two fundamental topics in probability
+      and statistics. The first concerns the different ways in which
+      random variables and sequences of random variables converge.
+      The second explores conditional probability and Bayesian
+      inference, focusing on how prior information and observed data
+      are combined to update statistical beliefs.
+    </p>
+
+  </section>
+
+
+  <!-- =====================================================
+       EXERCISE 1
+  ====================================================== -->
+
+  <section class="hwSection">
+
+    <div class="hwSectionHeading">
+      <p class="overline">Exercise 1 / Probability theory</p>
+      <h2>Modes of convergence in probability theory</h2>
+    </div>
+
+
+    <!-- 1.1 INTRODUCTION -->
+
+    <div class="hwCard">
+
+      <h3>1.1 Introduction</h3>
+
+      <p>
+        Convergence is one of the central concepts in probability
+        theory. It describes how a sequence of random variables
+        approaches a limiting random variable or a constant as
+        the number of observations increases.
+      </p>
+
+      <p>
+        Unlike ordinary numerical sequences, random variables
+        involve uncertainty. Therefore, there are several ways
+        to define what it means for a sequence of random variables
+        to converge.
+      </p>
+
+      <p>
+        The main modes of convergence are convergence in probability,
+        almost sure convergence, convergence in mean square and
+        convergence in distribution. Although these concepts are
+        related, they express different strengths and types of
+        convergence.
+      </p>
+
+      <div class="hwNote">
+        <strong>Notation:</strong> Let X<sub>1</sub>, X<sub>2</sub>, ...
+        be a sequence of random variables, and let X be a random
+        variable defined on the same probability space.
+        The notation X<sub>n</sub> → X indicates convergence,
+        while the subscript or symbol specifies the type of convergence.
+      </div>
+
+    </div>
+
+
+    <!-- 1.2 CONVERGENCE IN PROBABILITY -->
+
+    <div class="hwCard">
+
+      <h3>1.2 Convergence in probability</h3>
+
+      <p>
+        A sequence of random variables X<sub>n</sub> converges
+        in probability to X if, for every positive ε, the
+        probability that the difference between X<sub>n</sub>
+        and X is greater than ε approaches zero.
+      </p>
+
+      <div class="hwFormula">
+        X<sub>n</sub> →<sub>P</sub> X
+        &nbsp; if and only if &nbsp;
+        lim<sub>n→∞</sub>
+        P(|X<sub>n</sub> − X| &gt; ε) = 0
+        &nbsp; for every ε &gt; 0.
+      </div>
+
+      <p>
+        In practical terms, convergence in probability means
+        that the probability of observing a significant deviation
+        from the limiting value becomes increasingly small as
+        n grows.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Sample mean</h4>
+
+        <p>
+          Consider independent and identically distributed
+          random variables X<sub>1</sub>, ..., X<sub>n</sub>,
+          each with finite expected value μ and finite variance σ².
+          Their sample mean is:
+        </p>
+
+        <div class="hwFormula">
+          X̄<sub>n</sub> =
+          (X<sub>1</sub> + ... + X<sub>n</sub>) / n
+        </div>
+
+        <p>
+          The Weak Law of Large Numbers states that the sample
+          mean converges in probability to the population mean:
+        </p>
+
+        <div class="hwFormula">
+          X̄<sub>n</sub> →<sub>P</sub> μ
+        </div>
+
+        <p>
+          This means that, as the sample size increases, the
+          probability that the sample mean differs substantially
+          from the true population mean approaches zero.
+        </p>
+
+      </div>
+
+      <p>
+        Convergence in probability is particularly important in
+        statistics because it describes the consistency of
+        estimators. An estimator is consistent if it converges
+        in probability to the parameter it is intended to estimate.
+      </p>
+
+    </div>
+
+
+    <!-- 1.3 ALMOST SURE CONVERGENCE -->
+
+    <div class="hwCard">
+
+      <h3>1.3 Almost sure convergence</h3>
+
+      <p>
+        Almost sure convergence is a stronger form of convergence.
+        A sequence X<sub>n</sub> converges almost surely to X if
+        the probability that the sequence converges to X is equal
+        to one.
+      </p>
+
+      <div class="hwFormula">
+        X<sub>n</sub> →<sub>a.s.</sub> X
+        &nbsp; if and only if &nbsp;
+        P(lim<sub>n→∞</sub> X<sub>n</sub> = X) = 1.
+      </div>
+
+      <p>
+        This means that, except possibly on an event with
+        probability zero, the sequence actually converges
+        to X for individual outcomes.
+      </p>
+
+      <p>
+        Almost sure convergence is therefore stronger than
+        convergence in probability. If a sequence converges
+        almost surely, it also converges in probability.
+        The reverse implication is not generally true.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Strong Law of Large Numbers</h4>
+
+        <p>
+          Under the assumptions of the Strong Law of Large
+          Numbers, for independent and identically distributed
+          random variables with finite expected absolute value:
+        </p>
+
+        <div class="hwFormula">
+          X̄<sub>n</sub> →<sub>a.s.</sub> μ
+        </div>
+
+        <p>
+          This result states that the sample average converges
+          to the expected value with probability one.
+          It provides a stronger conclusion than the Weak Law
+          of Large Numbers.
+        </p>
+
+      </div>
+
+      <p>
+        Almost sure convergence is important in the theoretical
+        foundations of probability and stochastic processes.
+        It is useful when studying long-term behaviour, including
+        sample paths of random processes.
+      </p>
+
+    </div>
+
+
+    <!-- 1.4 MEAN SQUARE CONVERGENCE -->
+
+    <div class="hwCard">
+
+      <h3>1.4 Mean-square convergence (L² convergence)</h3>
+
+      <p>
+        Mean-square convergence, also called convergence in
+        quadratic mean or L² convergence, requires the expected
+        squared difference between X<sub>n</sub> and X to
+        approach zero.
+      </p>
+
+      <div class="hwFormula">
+        X<sub>n</sub> →<sub>L²</sub> X
+        &nbsp; if and only if &nbsp;
+        lim<sub>n→∞</sub>
+        E[(X<sub>n</sub> − X)²] = 0.
+      </div>
+
+      <p>
+        This condition measures the average squared error
+        between the approximating random variable and its limit.
+        Large errors receive greater weight because the difference
+        is squared.
+      </p>
+
+      <p>
+        Mean-square convergence implies convergence in probability.
+        This follows from Markov's inequality:
+      </p>
+
+      <div class="hwFormula">
+        P(|X<sub>n</sub> − X| &gt; ε)
+        ≤ E[(X<sub>n</sub> − X)²] / ε²
+      </div>
+
+      <p>
+        If the expected squared error approaches zero, the
+        probability of an error larger than any fixed ε must
+        also approach zero.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Mean-square convergence of the sample mean</h4>
+
+        <p>
+          Suppose X<sub>1</sub>, ..., X<sub>n</sub> are independent,
+          identically distributed random variables with mean μ
+          and finite variance σ².
+        </p>
+
+        <p>
+          The expected squared error of the sample mean is:
+        </p>
+
+        <div class="hwFormula">
+          E[(X̄<sub>n</sub> − μ)²]
+          = Var(X̄<sub>n</sub>)
+          = σ² / n
+        </div>
+
+        <p>
+          Since σ² is finite:
+        </p>
+
+        <div class="hwFormula">
+          lim<sub>n→∞</sub> σ² / n = 0
+        </div>
+
+        <p>
+          Therefore, the sample mean converges to μ in mean square,
+          and consequently also in probability.
+        </p>
+
+      </div>
+
+      <p>
+        L² convergence is particularly useful in estimation,
+        regression, approximation theory and stochastic processes.
+        It provides a quantitative measure of the average squared
+        error and is closely connected to variance and mean squared
+        error.
+      </p>
+
+    </div>
+
+
+    <!-- 1.5 CONVERGENCE IN DISTRIBUTION -->
+
+    <div class="hwCard">
+
+      <h3>1.5 Convergence in distribution</h3>
+
+      <p>
+        A sequence of random variables X<sub>n</sub> converges
+        in distribution to X when the cumulative distribution
+        functions converge at every continuity point of the
+        limiting cumulative distribution function.
+      </p>
+
+      <div class="hwFormula">
+        X<sub>n</sub> →<sub>d</sub> X
+        &nbsp; if and only if &nbsp;
+        lim<sub>n→∞</sub> F<sub>n</sub>(x) = F(x)
+      </div>
+
+      <p>
+        Here, F<sub>n</sub> is the cumulative distribution
+        function of X<sub>n</sub>, and F is the cumulative
+        distribution function of X.
+      </p>
+
+      <p>
+        Convergence in distribution concerns the behaviour
+        of probability distributions rather than requiring
+        individual random outcomes to become close to one another.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Central Limit Theorem</h4>
+
+        <p>
+          For independent and identically distributed random
+          variables with mean μ and finite, positive variance σ²,
+          the Central Limit Theorem states that:
+        </p>
+
+        <div class="hwFormula">
+          √n (X̄<sub>n</sub> − μ) / σ
+          →<sub>d</sub> N(0, 1)
+        </div>
+
+        <p>
+          In other words, the standardized sample mean approaches
+          a standard normal distribution as the sample size
+          becomes large.
+        </p>
+
+        <p>
+          This result is fundamental to statistical inference
+          because it provides the theoretical basis for many
+          confidence intervals, hypothesis tests and large-sample
+          approximations.
+        </p>
+
+      </div>
+
+      <p>
+        Unlike convergence in probability or almost sure convergence,
+        convergence in distribution does not necessarily imply
+        that the random variables become close to one another
+        on the same probability space.
+      </p>
+
+    </div>
+
+
+    <!-- 1.6 COMPARISON -->
+
+    <div class="hwCard">
+
+      <h3>1.6 Comparison of the four modes of convergence</h3>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Mathematical condition</th>
+              <th>Main interpretation</th>
+              <th>Typical role</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td><strong>In probability</strong></td>
+              <td>
+                P(|X<sub>n</sub> − X| &gt; ε) → 0
+              </td>
+              <td>
+                Large deviations become increasingly unlikely.
+              </td>
+              <td>
+                Weak Law of Large Numbers and consistency.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Almost surely</strong></td>
+              <td>
+                P(lim X<sub>n</sub> = X) = 1
+              </td>
+              <td>
+                The sequence converges for almost every outcome.
+              </td>
+              <td>
+                Strong Law of Large Numbers and long-term behaviour.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Mean square</strong></td>
+              <td>
+                E[(X<sub>n</sub> − X)²] → 0
+              </td>
+              <td>
+                The expected squared error vanishes.
+              </td>
+              <td>
+                Estimation error and variance analysis.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>In distribution</strong></td>
+              <td>
+                F<sub>n</sub>(x) → F(x) at continuity points
+              </td>
+              <td>
+                The probability distributions approach a limiting distribution.
+              </td>
+              <td>
+                Central Limit Theorem and asymptotic inference.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+      <h4>Relationships between the modes</h4>
+
+      <p>
+        The different modes of convergence are related through
+        a hierarchy of implications.
+      </p>
+
+      <div class="hwFormula">
+        Almost sure convergence ⇒ Convergence in probability<br><br>
+        L² convergence ⇒ Convergence in probability<br><br>
+        Convergence in probability ⇒ Convergence in distribution
+      </div>
+
+      <p>
+        In particular, almost sure convergence and L² convergence
+        are both sufficient for convergence in probability.
+        However, neither is generally implied by convergence
+        in probability.
+      </p>
+
+      <p>
+        Convergence in distribution is weaker: it does not
+        generally imply convergence in probability or almost
+        sure convergence. These distinctions are important
+        when interpreting the conclusions of limit theorems.
+      </p>
+
+      <div class="hwNote">
+        <strong>Important distinction:</strong> Convergence in
+        distribution does not necessarily imply convergence
+        of expected values or variances. Additional conditions,
+        such as suitable uniform integrability, may be required
+        to obtain convergence of moments.
+      </div>
+
+    </div>
+
+
+    <!-- 1.7 LLN AND CLT -->
+
+    <div class="hwCard">
+
+      <h3>1.7 The role of convergence in the LLN and CLT</h3>
+
+      <h4>The Law of Large Numbers</h4>
+
+      <p>
+        The Law of Large Numbers explains why sample averages
+        become increasingly close to the expected value of
+        a population as the number of observations increases.
+      </p>
+
+      <p>
+        There are two principal versions:
+      </p>
+
+      <div class="hwFormula">
+        <strong>Weak Law of Large Numbers:</strong><br>
+        X̄<sub>n</sub> →<sub>P</sub> μ<br><br>
+
+        <strong>Strong Law of Large Numbers:</strong><br>
+        X̄<sub>n</sub> →<sub>a.s.</sub> μ
+      </div>
+
+      <p>
+        The Weak Law guarantees that the probability of a
+        substantial deviation from μ becomes small. The Strong
+        Law provides a stronger statement: the sample average
+        converges to μ with probability one.
+      </p>
+
+      <p>
+        For independent and identically distributed observations,
+        the Weak Law holds under finite expected value. A standard
+        version of the Strong Law also holds when the expected
+        absolute value is finite.
+      </p>
+
+      <h4>The Central Limit Theorem</h4>
+
+      <p>
+        The Central Limit Theorem describes the distribution
+        of the fluctuations of the sample mean around the
+        population mean.
+      </p>
+
+      <div class="hwFormula">
+        √n (X̄<sub>n</sub> − μ) / σ
+        →<sub>d</sub> N(0, 1)
+      </div>
+
+      <p>
+        The LLN and CLT therefore answer different questions.
+        The LLN describes where the sample mean converges,
+        while the CLT describes the approximate distribution
+        of its error when the sample size is large.
+      </p>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Result</th>
+              <th>Question answered</th>
+              <th>Type of convergence</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Weak LLN</td>
+              <td>Does the sample mean approach the true mean in probability?</td>
+              <td>Probability</td>
+            </tr>
+
+            <tr>
+              <td>Strong LLN</td>
+              <td>Does the sample mean converge almost surely?</td>
+              <td>Almost sure</td>
+            </tr>
+
+            <tr>
+              <td>CLT</td>
+              <td>What is the limiting distribution of the standardized error?</td>
+              <td>Distribution</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+
+    <!-- 1.8 SQRT N -->
+
+    <div class="hwCard">
+
+      <h3>1.8 Why does √n frequently appear?</h3>
+
+      <p>
+        The factor √n appears frequently in probability theory
+        and statistical inference because of the way variance
+        behaves when independent random variables are added.
+      </p>
+
+      <p>
+        Suppose X<sub>1</sub>, ..., X<sub>n</sub> are independent
+        random variables with the same finite variance σ².
+        The variance of their sum is:
+      </p>
+
+      <div class="hwFormula">
+        Var(X<sub>1</sub> + ... + X<sub>n</sub>)
+        = nσ²
+      </div>
+
+      <p>
+        This follows from the additivity of variance for
+        independent random variables. More generally:
+      </p>
+
+      <div class="hwFormula">
+        Var(ΣX<sub>i</sub>)
+        = ΣVar(X<sub>i</sub>)
+        + 2Σ<sub>i&lt;j</sub> Cov(X<sub>i</sub>, X<sub>j</sub>)
+      </div>
+
+      <p>
+        Independence makes the covariance terms equal to zero.
+        Therefore, when all observations have variance σ²,
+        the variance of the sum is nσ².
+      </p>
+
+      <p>
+        The standard deviation is the square root of the variance:
+      </p>
+
+      <div class="hwFormula">
+        SD(X<sub>1</sub> + ... + X<sub>n</sub>) = σ√n
+      </div>
+
+      <p>
+        For the sample mean, dividing the sum by n gives:
+      </p>
+
+      <div class="hwFormula">
+        Var(X̄<sub>n</sub>) = σ² / n<br><br>
+        SD(X̄<sub>n</sub>) = σ / √n
+      </div>
+
+      <p>
+        Consequently, the typical size of the error of the
+        sample mean decreases at a rate proportional to
+        1/√n.
+      </p>
+
+      <h4>The role of √n in the CLT</h4>
+
+      <p>
+        Since the standard deviation of the sample mean is
+        σ/√n, multiplying its error by √n produces a quantity
+        with a non-vanishing limiting variance:
+      </p>
+
+      <div class="hwFormula">
+        Var[√n(X̄<sub>n</sub> − μ)] = σ²
+      </div>
+
+      <p>
+        This explains the normalization used in the Central
+        Limit Theorem. The factor √n rescales the estimation
+        error so that its distribution approaches a meaningful
+        non-degenerate limit.
+      </p>
+
+      <h4>Why independence matters</h4>
+
+      <p>
+        Independence is important because it eliminates
+        covariance between different observations. If the
+        observations are dependent, covariance terms may
+        contribute to the variance of the sum.
+      </p>
+
+      <p>
+        In that case, the variance may not grow linearly with n,
+        and the usual √n normalization may require additional
+        assumptions about the dependence structure.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Estimating a population mean</h4>
+
+        <p>
+          Suppose a population has standard deviation σ = 10.
+          For a sample of n = 100 independent observations,
+          the standard error of the sample mean is:
+        </p>
+
+        <div class="hwFormula">
+          SE(X̄) = σ / √n = 10 / √100 = 1
+        </div>
+
+        <p>
+          If the sample size increases to 400:
+        </p>
+
+        <div class="hwFormula">
+          SE(X̄) = 10 / √400 = 0.5
+        </div>
+
+        <p>
+          Quadrupling the sample size halves the standard error.
+          This illustrates why the improvement in precision
+          follows a square-root relationship rather than a
+          linear one.
+        </p>
+
+      </div>
+
+      <h4>Importance in statistical inference</h4>
+
+      <p>
+        The √n scaling is used in several important statistical
+        procedures:
+      </p>
+
+      <ul class="hwList">
+        <li>
+          <strong>Confidence intervals:</strong> the standard error
+          determines the width of intervals used to estimate
+          unknown population parameters.
+        </li>
+
+        <li>
+          <strong>Hypothesis testing:</strong> test statistics
+          often standardize estimation errors using their
+          standard errors.
+        </li>
+
+        <li>
+          <strong>Asymptotic normality:</strong> many estimators,
+          including the sample mean and several maximum
+          likelihood estimators, have approximately normal
+          distributions after suitable √n scaling.
+        </li>
+
+        <li>
+          <strong>Precision of estimation:</strong> the relationship
+          between sample size and standard error helps determine
+          how many observations are needed to achieve a desired
+          level of precision.
+        </li>
+      </ul>
+
+      <div class="hwNote">
+        <strong>Conclusion:</strong> The appearance of √n is not
+        arbitrary. It is closely connected to variance additivity,
+        the resulting standard deviation of sums, and the
+        normalization required to study the fluctuations of
+        sample averages.
+      </div>
+
+    </div>
+
+
+    <!-- 1.9 CONCLUSION -->
+
+    <div class="hwConclusion">
+
+      <h3>1.9 Conclusion</h3>
+
+      <p>
+        The four modes of convergence describe different ways
+        in which sequences of random variables approach a limit.
+        Convergence in probability is central to the Weak Law
+        of Large Numbers, while almost sure convergence provides
+        the stronger conclusion of the Strong Law. Mean-square
+        convergence provides control over expected squared error,
+        and convergence in distribution is fundamental to the
+        Central Limit Theorem.
+      </p>
+
+      <p>
+        The LLN and CLT are complementary results. The LLN
+        explains why sample averages approach the population
+        mean, whereas the CLT describes the limiting distribution
+        of the fluctuations around that mean.
+      </p>
+
+      <p>
+        Finally, the frequent appearance of √n follows from
+        the additivity of variance under independence and the
+        resulting standard error of the sample mean. This
+        relationship is essential to the theory of estimation,
+        confidence intervals and hypothesis testing.
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       EXERCISE 2
+  ====================================================== -->
+
+  <section class="hwSection">
+
+    <div class="hwSectionHeading">
+      <p class="overline">Exercise 2 / Bayesian statistics</p>
+      <h2>Conditional probability, Bayes' theorem and statistical inference</h2>
+    </div>
+
+
+    <!-- 2.1 CONDITIONAL PROBABILITY -->
+
+    <div class="hwCard">
+
+      <h3>2.1 Conditional probability</h3>
+
+      <p>
+        Conditional probability describes the probability of
+        an event occurring when another event is already known
+        to have occurred.
+      </p>
+
+      <p>
+        If A and B are two events and P(B) is greater than zero,
+        the conditional probability of A given B is:
+      </p>
+
+      <div class="hwFormula">
+        P(A | B) = P(A ∩ B) / P(B)
+      </div>
+
+      <p>
+        Here, P(A ∩ B) represents the probability that both
+        events occur, while P(B) represents the probability
+        of the condition being satisfied.
+      </p>
+
+      <p>
+        Conditional probability is important because the
+        probability of an event can change when additional
+        information becomes available.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Example: Cybersecurity incident detection</h4>
+
+        <p>
+          Consider an organisation in which some accounts
+          have been compromised. Let:
+        </p>
+
+        <ul class="hwList">
+          <li>A = the account is compromised.</li>
+          <li>B = the security monitoring system raises an alert.</li>
+        </ul>
+
+        <p>
+          The probability P(A | B) represents the probability
+          that an account is actually compromised given that
+          an alert has been generated.
+        </p>
+
+        <p>
+          This is different from P(B | A), which represents
+          the probability that the system generates an alert
+          when an account is compromised.
+        </p>
+
+      </div>
+
+      <div class="hwNote">
+        <strong>Important:</strong> P(A | B) and P(B | A) are
+        generally not equal. Confusing these two probabilities
+        is a common mistake in statistical reasoning.
+      </div>
+
+    </div>
+
+
+    <!-- 2.2 BAYES -->
+
+    <div class="hwCard">
+
+      <h3>2.2 Bayes' theorem</h3>
+
+      <p>
+        Bayes' theorem provides a mathematical relationship
+        between conditional probabilities. It allows us to
+        update the probability of a hypothesis after observing
+        new evidence.
+      </p>
+
+      <div class="hwFormula">
+        P(A | B) =
+        [P(B | A) × P(A)] / P(B)
+      </div>
+
+      <p>
+        The theorem combines three important quantities:
+      </p>
+
+      <ul class="hwList">
+        <li>
+          <strong>Prior probability:</strong> the probability
+          assigned to a hypothesis before observing the new evidence.
+        </li>
+
+        <li>
+          <strong>Likelihood:</strong> the probability of observing
+          the evidence if the hypothesis is true.
+        </li>
+
+        <li>
+          <strong>Posterior probability:</strong> the updated
+          probability of the hypothesis after taking the evidence
+          into account.
+        </li>
+      </ul>
+
+      <p>
+        The denominator P(B) is the marginal probability of
+        observing the evidence. It ensures that the resulting
+        posterior probabilities are properly normalized.
+      </p>
+
+      <div class="hwNote">
+        <strong>Interpretation:</strong> Bayes' theorem provides
+        a formal method for combining previous knowledge with
+        new observations. The posterior probability becomes
+        the updated starting point when further evidence is
+        collected.
+      </div>
+
+    </div>
+
+
+    <!-- 2.3 THREE COMPONENTS -->
+
+    <div class="hwCard">
+
+      <h3>2.3 Prior, likelihood and posterior</h3>
+
+      <h4>Prior probability</h4>
+
+      <p>
+        The prior probability represents the initial uncertainty
+        about a hypothesis or unknown parameter before considering
+        the current data.
+      </p>
+
+      <p>
+        A prior can be based on previous experiments, historical
+        observations, domain knowledge or a deliberately chosen
+        mathematical distribution.
+      </p>
+
+      <p>
+        For example, if an organisation has historically observed
+        that 1% of its accounts are compromised within a particular
+        period, this information may be used as a prior probability:
+      </p>
+
+      <div class="hwFormula">
+        P(Compromised) = 0.01
+      </div>
+
+      <h4>Likelihood</h4>
+
+      <p>
+        The likelihood describes how probable the observed data
+        are under a particular hypothesis or parameter value.
+      </p>
+
+      <p>
+        If H represents a hypothesis and D represents observed
+        data, the likelihood is:
+      </p>
+
+      <div class="hwFormula">
+        L(H; D) = P(D | H)
+      </div>
+
+      <p>
+        The likelihood evaluates how well a hypothesis explains
+        the observations. It is important to distinguish a
+        likelihood from a probability distribution over hypotheses:
+        the likelihood is considered as a function of the
+        hypothesis or parameter for fixed observed data.
+      </p>
+
+      <h4>Posterior probability</h4>
+
+      <p>
+        The posterior probability is the updated probability
+        assigned to a hypothesis after observing the data.
+      </p>
+
+      <div class="hwFormula">
+        Posterior ∝ Likelihood × Prior
+      </div>
+
+      <p>
+        The posterior combines the information contained in
+        the prior with the evidence provided by the likelihood.
+        The normalization factor ensures that the posterior
+        distribution has total probability one.
+      </p>
+
+    </div>
+
+
+    <!-- 2.4 WORKED EXAMPLE -->
+
+    <div class="hwCard">
+
+      <h3>2.4 Worked example: Bayesian cybersecurity detection</h3>
+
+      <p>
+        Consider a simplified security monitoring system that
+        generates an alert when it detects suspicious activity.
+        We want to calculate the probability that an account
+        is genuinely compromised given that an alert has been
+        generated.
+      </p>
+
+      <p>
+        Assume the following probabilities:
+      </p>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Quantity</th>
+              <th>Meaning</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>P(A)</td>
+              <td>Prior probability that an account is compromised.</td>
+              <td>0.01</td>
+            </tr>
+
+            <tr>
+              <td>P(B | A)</td>
+              <td>Probability of an alert when an account is compromised.</td>
+              <td>0.95</td>
+            </tr>
+
+            <tr>
+              <td>P(B | not A)</td>
+              <td>Probability of an alert when an account is not compromised.</td>
+              <td>0.05</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <p>
+        We define:
+      </p>
+
+      <ul class="hwList">
+        <li>A = the account is compromised.</li>
+        <li>B = the system generates an alert.</li>
+      </ul>
+
+      <p>
+        The objective is to calculate P(A | B), the probability
+        that the account is compromised given that an alert
+        has occurred.
+      </p>
+
+      <h4>Step 1: Calculate the prior</h4>
+
+      <div class="hwFormula">
+        P(A) = 0.01
+      </div>
+
+      <p>
+        The prior probability of compromise is 1%.
+      </p>
+
+      <h4>Step 2: Calculate the likelihood</h4>
+
+      <div class="hwFormula">
+        P(B | A) = 0.95
+      </div>
+
+      <p>
+        The monitoring system detects 95% of compromised
+        accounts in this example.
+      </p>
+
+      <h4>Step 3: Calculate the probability of an alert</h4>
+
+      <p>
+        Using the law of total probability:
+      </p>
+
+      <div class="hwFormula">
+        P(B) = P(B | A)P(A)
+        + P(B | not A)P(not A)
+      </div>
+
+      <p>
+        Substituting the values:
+      </p>
+
+      <div class="hwFormula">
+        P(B) = (0.95 × 0.01) + (0.05 × 0.99)<br>
+        P(B) = 0.0095 + 0.0495<br>
+        P(B) = 0.059
+      </div>
+
+      <h4>Step 4: Apply Bayes' theorem</h4>
+
+      <div class="hwFormula">
+        P(A | B) =
+        [P(B | A) × P(A)] / P(B)<br><br>
+
+        P(A | B) = (0.95 × 0.01) / 0.059<br><br>
+
+        P(A | B) ≈ 0.1610
+      </div>
+
+      <p>
+        Therefore, the probability that an account is genuinely
+        compromised given an alert is approximately 16.10%.
+      </p>
+
+      <div class="hwNote">
+        <strong>Interpretation:</strong> Even though the system
+        detects 95% of compromised accounts, an alert does not
+        imply a 95% probability of compromise. The low prior
+        probability and the false-positive rate have a substantial
+        effect on the posterior probability.
+      </div>
+
+      <p>
+        This example illustrates the base-rate effect: when an
+        event is relatively rare, false positives can represent
+        a substantial proportion of all positive alerts.
+      </p>
+
+    </div>
+
+
+    <!-- 2.5 BAYESIAN PARAMETER ESTIMATION -->
+
+    <div class="hwCard">
+
+      <h3>2.5 Example: Bayesian estimation using a Beta prior</h3>
+
+      <p>
+        Bayes' theorem can also be used to estimate unknown
+        parameters rather than simply updating the probability
+        of a hypothesis.
+      </p>
+
+      <p>
+        Consider a binary outcome, such as whether a network
+        request is malicious or legitimate. Let θ represent
+        the unknown probability that a request is malicious.
+      </p>
+
+      <p>
+        A common model for binary observations is the Bernoulli
+        distribution. If an observation is malicious, its
+        probability is θ; otherwise, its probability is 1 − θ.
+      </p>
+
+      <h4>Choosing a prior distribution</h4>
+
+      <p>
+        We assign θ a Beta prior distribution:
+      </p>
+
+      <div class="hwFormula">
+        θ ~ Beta(2, 2)
+      </div>
+
+      <p>
+        The Beta distribution is defined on the interval [0, 1]
+        and is often used to represent uncertainty about an
+        unknown probability.
+      </p>
+
+      <p>
+        In this example, the prior mean is:
+      </p>
+
+      <div class="hwFormula">
+        E(θ) = 2 / (2 + 2) = 0.5
+      </div>
+
+      <h4>Observing the data</h4>
+
+      <p>
+        Suppose that 10 network requests are examined. Eight
+        are classified as malicious and two as legitimate.
+      </p>
+
+      <p>
+        Under the Bernoulli model, the likelihood is proportional to:
+      </p>
+
+      <div class="hwFormula">
+        L(θ) ∝ θ<sup>8</sup>(1 − θ)<sup>2</sup>
+      </div>
+
+      <h4>Updating the posterior</h4>
+
+      <p>
+        The Beta distribution is conjugate to the Bernoulli
+        likelihood. Therefore, the posterior is also a Beta
+        distribution, with its parameters updated using the
+        observed successes and failures:
+      </p>
+
+      <div class="hwFormula">
+        θ | Data ~ Beta(2 + 8, 2 + 2)<br><br>
+        θ | Data ~ Beta(10, 4)
+      </div>
+
+      <p>
+        The posterior mean is:
+      </p>
+
+      <div class="hwFormula">
+        E(θ | Data) = 10 / (10 + 4)<br><br>
+        E(θ | Data) ≈ 0.7143
+      </div>
+
+      <p>
+        The posterior estimate of the probability of a malicious
+        request is therefore approximately 71.43%.
+      </p>
+
+      <div class="hwNote">
+        <strong>Interpretation:</strong> The prior initially
+        represented uncertainty centred at 50%. After observing
+        eight malicious requests out of ten, the posterior
+        distribution shifts towards higher values of θ.
+        The result combines prior information with the observed
+        sample rather than relying exclusively on either one.
+      </div>
+
+      <p>
+        As more observations are collected, the likelihood
+        generally becomes more influential relative to a fixed
+        prior, provided the model is appropriate and the data
+        are informative.
+      </p>
+
+    </div>
+
+
+    <!-- 2.6 APPLICATIONS -->
+
+    <div class="hwCard">
+
+      <h3>2.6 Applications of Bayesian inference</h3>
+
+      <p>
+        Bayesian inference is used in many areas where decisions
+        must be made under uncertainty and new information
+        becomes available over time.
+      </p>
+
+      <h4>Cybersecurity</h4>
+
+      <p>
+        Bayesian methods can be used to estimate the probability
+        of an attack given network activity, suspicious events
+        or security alerts. Prior information about attack
+        frequency can be combined with evidence from monitoring
+        systems.
+      </p>
+
+      <h4>Medical diagnosis</h4>
+
+      <p>
+        A medical test result can update the probability that
+        a patient has a particular disease. The prior probability
+        may depend on prevalence, while the likelihood depends
+        on the sensitivity and specificity of the test.
+      </p>
+
+      <h4>Machine learning</h4>
+
+      <p>
+        Bayesian methods are used in classification, probabilistic
+        modelling and parameter estimation. They provide a
+        framework for representing uncertainty about model
+        parameters and predictions.
+      </p>
+
+      <h4>Reliability analysis</h4>
+
+      <p>
+        Prior knowledge about component failure rates can be
+        updated as new operational data become available.
+        This is useful when evaluating systems for which
+        observations are limited or collected over time.
+      </p>
+
+    </div>
+
+
+    <!-- 2.7 ADVANTAGES AND LIMITATIONS -->
+
+    <div class="hwCard">
+
+      <h3>2.7 Advantages and limitations of Bayesian inference</h3>
+
+      <h4>Advantages</h4>
+
+      <ul class="hwList">
+        <li>
+          <strong>Incorporates prior information:</strong>
+          previous knowledge and historical data can be included
+          explicitly in the analysis.
+        </li>
+
+        <li>
+          <strong>Updates with new evidence:</strong>
+          posterior probabilities can become the priors for
+          subsequent analyses when additional observations arrive.
+        </li>
+
+        <li>
+          <strong>Represents uncertainty:</strong>
+          Bayesian inference produces posterior distributions,
+          allowing uncertainty about unknown parameters to
+          be described directly.
+        </li>
+
+        <li>
+          <strong>Works with limited data:</strong>
+          when observations are scarce, prior information
+          can provide useful context, provided that it is
+          relevant and justified.
+        </li>
+
+        <li>
+          <strong>Supports decision-making:</strong>
+          posterior probabilities can be combined with the
+          costs and benefits of different actions.
+        </li>
+      </ul>
+
+      <h4>Limitations</h4>
+
+      <ul class="hwList">
+        <li>
+          <strong>Choice of prior:</strong>
+          different prior distributions can produce different
+          posterior conclusions, especially when the sample
+          size is small.
+        </li>
+
+        <li>
+          <strong>Model assumptions:</strong>
+          incorrect likelihood models or unrealistic assumptions
+          can lead to misleading posterior results.
+        </li>
+
+        <li>
+          <strong>Computational complexity:</strong>
+          complex models may require numerical methods such
+          as Markov chain Monte Carlo.
+        </li>
+
+        <li>
+          <strong>Subjectivity:</strong>
+          selecting a prior can involve judgement, and
+          poorly justified choices may introduce bias.
+        </li>
+
+        <li>
+          <strong>Data quality:</strong>
+          Bayesian updating does not automatically correct
+          errors, biased samples or unreliable observations.
+        </li>
+      </ul>
+
+      <div class="hwNote">
+        <strong>Important consideration:</strong> Bayesian
+        inference does not eliminate uncertainty or guarantee
+        correct conclusions. Its reliability depends on the
+        quality of the prior information, the likelihood model
+        and the observed data.
+      </div>
+
+    </div>
+
+
+    <!-- 2.8 INFLUENCE OF PRIORS -->
+
+    <div class="hwCard">
+
+      <h3>2.8 How prior probabilities influence conclusions</h3>
+
+      <p>
+        The prior probability can have a substantial influence
+        on posterior conclusions, particularly when only a
+        small amount of data is available.
+      </p>
+
+      <p>
+        A prior that assigns a high probability to a hypothesis
+        will generally produce a higher posterior probability
+        than a prior that assigns a low probability, assuming
+        the same likelihood.
+      </p>
+
+      <p>
+        However, the influence of a fixed prior often decreases
+        as increasingly informative observations are collected.
+        The likelihood then contributes more information to
+        the posterior distribution.
+      </p>
+
+      <p>
+        This does not mean that the prior becomes irrelevant
+        in every situation. If the data are limited, weakly
+        informative or poorly connected to the parameter,
+        prior assumptions can continue to have a significant
+        effect.
+      </p>
+
+      <p>
+        For this reason, Bayesian analyses should clearly
+        explain the choice of prior and, where appropriate,
+        investigate whether different reasonable priors lead
+        to substantially different conclusions. This is known
+        as sensitivity analysis.
+      </p>
+
+    </div>
+
+
+    <!-- 2.9 CONCLUSION -->
+
+    <div class="hwConclusion">
+
+      <h3>2.9 Conclusion</h3>
+
+      <p>
+        Conditional probability describes how the probability
+        of an event changes when additional information is known.
+        Bayes' theorem builds on this concept by providing a
+        formal method for updating probabilities when new
+        evidence becomes available.
+      </p>
+
+      <p>
+        The three fundamental components of Bayesian inference
+        are the prior, likelihood and posterior. The prior
+        represents initial information, the likelihood describes
+        how well the observed data support a hypothesis, and
+        the posterior combines these elements into an updated
+        probability distribution.
+      </p>
+
+      <p>
+        Bayesian inference is particularly useful in fields
+        such as cybersecurity, medicine and machine learning,
+        where decisions must be made using incomplete information.
+        Nevertheless, its conclusions depend on the quality
+        of the assumptions and the appropriateness of the
+        chosen prior and likelihood.
+      </p>
+
+      <p>
+        Overall, Bayes' theorem provides a coherent mathematical
+        framework for learning from evidence and updating
+        uncertainty as new observations become available.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <span>STATISTICS · MSc CYBERSECURITY</span>
+    <span>HOMEWORK 07</span>
+  </div>
+</footer>
+
+</body>
+</html>
