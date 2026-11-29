@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Homework 8: correlation, linear regression, Pearson correlation coefficient and independence.">
+
+<title>Homework 8 — Correlation and Regression</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --hw-accent: #9a6547;
+  --hw-border: #ded8ce;
+  --hw-muted: #77736d;
+  --hw-panel: #f8f6f1;
+}
+
+.hwIntro {
+  max-width: 850px;
+  margin-bottom: 38px;
+}
+
+.hwSection {
+  margin-top: 64px;
+}
+
+.hwSectionHeading {
+  margin-bottom: 24px;
+}
+
+.hwCard {
+  border: 1px solid var(--hw-border);
+  padding: 24px;
+  margin: 22px 0;
+  background: var(--hw-panel);
+}
+
+.hwCard h3 {
+  margin-top: 0;
+}
+
+.hwFormula {
+  overflow-x: auto;
+  padding: 16px;
+  margin: 16px 0;
+  background: white;
+  border-left: 3px solid var(--hw-accent);
+  font-family: Georgia, serif;
+  line-height: 2;
+}
+
+.hwNote {
+  border-left: 3px solid var(--hw-accent);
+  padding: 14px 18px;
+  margin: 20px 0;
+  background: white;
+  line-height: 1.7;
+}
+
+.hwExample {
+  padding: 20px;
+  margin: 20px 0;
+  background: white;
+  border: 1px solid var(--hw-border);
+}
+
+.hwExample h4 {
+  margin-top: 0;
+}
+
+.hwTable {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.hwTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hwTable th,
+.hwTable td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--hw-border);
+  vertical-align: top;
+}
+
+.hwTable th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hwList li {
+  margin: 9px 0;
+  line-height: 1.7;
+}
+
+.hwConclusion {
+  padding: 24px;
+  background: var(--hw-panel);
+  border: 1px solid var(--hw-border);
+  margin: 24px 0;
+}
+
+.hwSmall {
+  color: var(--hw-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* Calculator */
+
+.calculator {
+  background: white;
+  border: 1px solid var(--hw-border);
+  padding: 22px;
+  margin: 24px 0;
+}
+
+.calculator label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.calculator textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--hw-border);
+  background: #fff;
+  color: #292724;
+  font-family: monospace;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.calculator textarea:focus {
+  outline: 2px solid var(--hw-accent);
+  outline-offset: 2px;
+}
+
+.calculatorButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hwButton {
+  border: 1px solid var(--hw-accent);
+  padding: 11px 18px;
+  background: var(--hw-accent);
+  color: white;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.hwButton:hover {
+  opacity: 0.85;
+}
+
+.hwButton.secondary {
+  background: white;
+  color: var(--hw-accent);
+}
+
+.hwButton:focus-visible {
+  outline: 2px solid var(--hw-accent);
+  outline-offset: 3px;
+}
+
+.calculatorMessage {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--hw-panel);
+  line-height: 1.6;
+  display: none;
+}
+
+.calculatorMessage.error {
+  display: block;
+  border-left: 3px solid #a43d32;
+}
+
+.calculatorMessage.success {
+  display: block;
+  border-left: 3px solid #537b58;
+}
+
+.results {
+  display: none;
+  margin-top: 26px;
+}
+
+.results.visible {
+  display: block;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.resultBox {
+  background: var(--hw-panel);
+  border: 1px solid var(--hw-border);
+  padding: 16px;
+  min-width: 0;
+}
+
+.resultLabel {
+  display: block;
+  color: var(--hw-muted);
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.resultValue {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.resultEquation {
+  padding: 15px;
+  margin: 12px 0;
+  background: white;
+  border: 1px solid var(--hw-border);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.verification {
+  padding: 18px;
+  margin-top: 20px;
+  background: white;
+  border: 1px solid var(--hw-border);
+  line-height: 1.8;
+}
+
+.verification strong {
+  color: var(--hw-accent);
+}
+
+@media (max-width: 700px) {
+  .hwCard {
+    padding: 17px;
+  }
+
+  .calculator {
+    padding: 15px;
+  }
+
+  .resultGrid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<header class="siteRail" aria-label="Course navigation">
+
+  <a href="index.html" class="railIdentity"
+     aria-label="Cybersecurity Statistics home">
+    <span class="railMark">S<span class="markSlash">/</span>C</span>
+    <span class="railName">CYBERSECURITY<br>STATISTICS</span>
+  </a>
+
+  <div class="railDivider"></div>
+
+  <div class="railEyebrow">
+    MSc CYBERSECURITY<br>STATISTICS COURSE
+  </div>
+
+  <nav class="railNav" aria-label="Main navigation">
+
+    <a href="index.html">
+      <span class="railNum">00</span> Overview
+    </a>
+
+    <a href="homework1.html">
+      <span class="railNum">01</span> Homework 1
+    </a>
+
+    <a href="homework2.html">
+      <span class="railNum">02</span> Homework 2
+    </a>
+
+    <a href="homework2-0.html">
+      <span class="railNum">2.0</span> Homework 2.0
+    </a>
+
+    <a href="homework4.html">
+      <span class="railNum">04</span> Homework 4
+    </a>
+
+    <a href="homework4-0.html">
+      <span class="railNum">4.0</span> Homework 4.0
+    </a>
+
+    <a href="homework5.html">
+      <span class="railNum">05</span> Homework 5
+    </a>
+
+    <a href="homework6.html">
+      <span class="railNum">06</span> Homework 6
+    </a>
+
+    <a href="homework7.html">
+      <span class="railNum">07</span> Homework 7
+    </a>
+
+    <a class="isCurrent" href="homework8.html">
+      <span class="railNum">08</span> Homework 8
+    </a>
+
+  </nav>
+
+  <div class="railFoot">
+    <span class="railDot" aria-hidden="true"></span>
+    COURSEWORK / 2026<br>
+    CORRELATION & REGRESSION
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <div class="documentHeader">
+    <span>HOMEWORK / 08</span>
+    <span>MSc CYBERSECURITY · STATISTICS</span>
+  </div>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="hwIntro">
+
+    <p class="overline">Statistical relationships / linear models</p>
+
+    <h1>
+      Correlation and <em>regression</em><span class="period">.</span>
+    </h1>
+
+    <p class="lead">
+      This assignment explores the relationship between two
+      quantitative variables through correlation and linear
+      regression. It introduces the Pearson correlation
+      coefficient, derives both regression lines, and
+      demonstrates their mathematical relationship.
+      It also examines why independence implies zero
+      correlation, while the reverse is not generally true.
+    </p>
+
+  </section>
+
+
+  <!-- =====================================================
+       EXERCISE 1: CORRELATION
+  ====================================================== -->
+
+  <section class="hwSection">
+
+    <div class="hwSectionHeading">
+      <p class="overline">Part 1 / Statistical association</p>
+      <h2>Correlation and regression</h2>
+    </div>
+
+
+    <!-- 1.1 CORRELATION -->
+
+    <div class="hwCard">
+
+      <h3>1.1 The concept of correlation</h3>
+
+      <p>
+        Correlation is a statistical measure that describes
+        the strength and direction of the relationship between
+        two quantitative variables.
+      </p>
+
+      <p>
+        When two variables tend to increase together, their
+        correlation is positive. When one variable tends to
+        increase while the other decreases, their correlation
+        is negative. If there is no linear association, their
+        Pearson correlation coefficient is zero.
+      </p>
+
+      <p>
+        The most commonly used measure of linear correlation
+        is the Pearson correlation coefficient, usually
+        represented by the symbol r for sample data or ρ
+        for a population.
+      </p>
+
+      <div class="hwFormula">
+        r =
+        Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)
+        /
+        √[Σ(x<sub>i</sub> − x̄)²
+        Σ(y<sub>i</sub> − ȳ)²]
+      </div>
+
+      <p>
+        The coefficient always lies between −1 and +1:
+      </p>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Correlation</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>r = +1</td>
+              <td>Perfect positive linear relationship.</td>
+            </tr>
+
+            <tr>
+              <td>0 &lt; r &lt; +1</td>
+              <td>Positive linear association.</td>
+            </tr>
+
+            <tr>
+              <td>r = 0</td>
+              <td>No linear correlation.</td>
+            </tr>
+
+            <tr>
+              <td>−1 &lt; r &lt; 0</td>
+              <td>Negative linear association.</td>
+            </tr>
+
+            <tr>
+              <td>r = −1</td>
+              <td>Perfect negative linear relationship.</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="hwNote">
+        <strong>Important:</strong> A correlation coefficient
+        of zero means that there is no linear correlation.
+        It does not necessarily mean that the variables have
+        no relationship at all. A nonlinear relationship
+        may still exist.
+      </div>
+
+    </div>
+
+
+    <!-- 1.2 RELATIONSHIP WITH REGRESSION -->
+
+    <div class="hwCard">
+
+      <h3>1.2 Relationship between correlation and regression</h3>
+
+      <p>
+        Correlation and regression are closely related
+        statistical concepts, but they have different purposes.
+      </p>
+
+      <p>
+        Correlation measures the strength and direction of
+        a linear relationship between two variables. It is
+        symmetric: the correlation between X and Y is the
+        same as the correlation between Y and X.
+      </p>
+
+      <p>
+        Regression, on the other hand, describes a relationship
+        through an equation. It is commonly used to estimate
+        or predict the value of one variable from the value
+        of another.
+      </p>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Correlation</th>
+              <th>Regression</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Measures the strength and direction of linear association.</td>
+              <td>Models the relationship between variables.</td>
+            </tr>
+
+            <tr>
+              <td>Does not distinguish between dependent and independent variables.</td>
+              <td>Distinguishes between the response and explanatory variables.</td>
+            </tr>
+
+            <tr>
+              <td>Is dimensionless and ranges from −1 to +1.</td>
+              <td>Regression coefficients have units determined by the variables.</td>
+            </tr>
+
+            <tr>
+              <td>Is symmetric with respect to X and Y.</td>
+              <td>Produces different regression equations depending on which variable is predicted.</td>
+            </tr>
+
+            <tr>
+              <td>Describes linear association.</td>
+              <td>Can be used for estimation and prediction.</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <p>
+        In simple linear regression, the regression line is
+        selected using the least-squares method. This method
+        minimizes the sum of squared residuals, which are
+        the differences between observed and predicted values.
+      </p>
+
+      <div class="hwNote">
+        Correlation does not establish causation. Even a strong
+        correlation between two variables does not prove that
+        one variable causes changes in the other.
+      </div>
+
+    </div>
+
+
+    <!-- 1.3 REGRESSION LINES -->
+
+    <div class="hwCard">
+
+      <h3>1.3 The two regression lines</h3>
+
+      <p>
+        Given a dataset consisting of paired observations
+        (x<sub>i</sub>, y<sub>i</sub>), two regression lines
+        can be calculated:
+      </p>
+
+      <ul class="hwList">
+        <li>
+          The regression of Y on X, which predicts Y using X.
+        </li>
+
+        <li>
+          The regression of X on Y, which predicts X using Y.
+        </li>
+      </ul>
+
+
+      <h4>Regression of Y on X</h4>
+
+      <p>
+        The regression line of Y on X is written as:
+      </p>
+
+      <div class="hwFormula">
+        y = a<sub>yx</sub> + b<sub>yx</sub>x
+      </div>
+
+      <p>
+        Its slope is calculated as:
+      </p>
+
+      <div class="hwFormula">
+        b<sub>yx</sub> =
+        Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)
+        /
+        Σ(x<sub>i</sub> − x̄)²
+      </div>
+
+      <p>
+        The intercept is:
+      </p>
+
+      <div class="hwFormula">
+        a<sub>yx</sub> = ȳ − b<sub>yx</sub>x̄
+      </div>
+
+      <p>
+        This line minimizes the sum of squared vertical
+        residuals, meaning the squared differences between
+        observed Y values and their predicted values.
+      </p>
+
+
+      <h4>Regression of X on Y</h4>
+
+      <p>
+        The regression line of X on Y is written as:
+      </p>
+
+      <div class="hwFormula">
+        x = a<sub>xy</sub> + b<sub>xy</sub>y
+      </div>
+
+      <p>
+        Its slope is:
+      </p>
+
+      <div class="hwFormula">
+        b<sub>xy</sub> =
+        Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)
+        /
+        Σ(y<sub>i</sub> − ȳ)²
+      </div>
+
+      <p>
+        The intercept is:
+      </p>
+
+      <div class="hwFormula">
+        a<sub>xy</sub> = x̄ − b<sub>xy</sub>ȳ
+      </div>
+
+      <p>
+        This line minimizes the sum of squared horizontal
+        residuals, meaning the squared differences between
+        observed X values and their predicted values.
+      </p>
+
+      <div class="hwNote">
+        <strong>Important property:</strong> Both regression
+        lines pass through the point (x̄, ȳ), which represents
+        the means of the two variables.
+      </div>
+
+    </div>
+
+
+    <!-- 1.4 GEOMETRIC MEAN -->
+
+    <div class="hwCard">
+
+      <h3>1.4 Relationship between correlation and regression coefficients</h3>
+
+      <p>
+        One important mathematical property of the two
+        regression coefficients is that their product
+        is equal to the square of the Pearson correlation
+        coefficient.
+      </p>
+
+      <div class="hwFormula">
+        b<sub>yx</sub> × b<sub>xy</sub> = r²
+      </div>
+
+      <p>
+        Therefore, the absolute value of the correlation
+        coefficient is the geometric mean of the two
+        regression coefficients:
+      </p>
+
+      <div class="hwFormula">
+        |r| = √(b<sub>yx</sub> × b<sub>xy</sub>)
+      </div>
+
+      <p>
+        To obtain the signed correlation coefficient, we
+        must consider the direction of the relationship:
+      </p>
+
+      <div class="hwFormula">
+        r = sign(b<sub>yx</sub>)
+        × √(b<sub>yx</sub> × b<sub>xy</sub>)
+      </div>
+
+      <p>
+        Both regression coefficients have the same sign,
+        because their numerators are identical and their
+        denominators are positive whenever both variables
+        have non-zero variance.
+      </p>
+
+      <p>
+        This means that:
+      </p>
+
+      <ul class="hwList">
+        <li>
+          If the regression coefficients are positive,
+          the correlation is positive.
+        </li>
+
+        <li>
+          If the regression coefficients are negative,
+          the correlation is negative.
+        </li>
+
+        <li>
+          If both regression coefficients are zero,
+          the correlation is zero.
+        </li>
+      </ul>
+
+    </div>
+
+
+    <!-- 1.5 INTERACTIVE CALCULATOR -->
+
+    <div class="hwCard">
+
+      <h3>1.5 Regression and correlation calculator</h3>
+
+      <p>
+        The following calculator accepts a dataset containing
+        two quantitative variables. Enter one observation
+        per line, with X and Y separated by a comma, semicolon
+        or space.
+      </p>
+
+      <p>
+        The calculator computes the means, both regression
+        coefficients, both intercepts, the two regression
+        equations and the Pearson correlation coefficient.
+        It also verifies the geometric-mean relationship.
+      </p>
+
+      <div class="calculator">
+
+        <label for="dataset">
+          Dataset (X, Y)
+        </label>
+
+        <textarea id="dataset" spellcheck="false">1, 2
+2, 3
+3, 5
+4, 4
+5, 6</textarea>
+
+        <p class="hwSmall">
+          Example format: 1, 2 on the first line; 2, 3 on
+          the second line, and so on. A header such as
+          X,Y is also accepted. Use a decimal point for
+          decimal numbers.
+        </p>
+
+        <div class="calculatorButtons">
+
+          <button type="button" class="hwButton" id="calculateButton">
+            Calculate
+          </button>
+
+          <button type="button" class="hwButton secondary" id="exampleButton">
+            Restore example
+          </button>
+
+          <button type="button" class="hwButton secondary" id="clearButton">
+            Clear
+          </button>
+
+        </div>
+
+        <div id="calculatorMessage"
+             class="calculatorMessage"
+             role="status"
+             aria-live="polite">
+        </div>
+
+        <div id="results" class="results">
+
+          <h4>Calculated results</h4>
+
+          <div class="resultGrid">
+
+            <div class="resultBox">
+              <span class="resultLabel">Number of observations</span>
+              <strong class="resultValue" id="resultN">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Pearson correlation (r)</span>
+              <strong class="resultValue" id="resultR">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Mean of X</span>
+              <strong class="resultValue" id="resultMeanX">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Mean of Y</span>
+              <strong class="resultValue" id="resultMeanY">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Regression coefficient Y on X</span>
+              <strong class="resultValue" id="resultByx">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Regression coefficient X on Y</span>
+              <strong class="resultValue" id="resultBxy">—</strong>
+            </div>
+
+          </div>
+
+
+          <h4>Regression line of Y on X</h4>
+
+          <div class="resultEquation" id="equationY">
+            —
+          </div>
+
+          <h4>Regression line of X on Y</h4>
+
+          <div class="resultEquation" id="equationX">
+            —
+          </div>
+
+
+          <h4>Verification of the geometric mean</h4>
+
+          <div class="verification" id="verification">
+            —
+          </div>
+
+
+          <h4>Additional statistics</h4>
+
+          <div class="resultGrid">
+
+            <div class="resultBox">
+              <span class="resultLabel">Covariance (sample)</span>
+              <strong class="resultValue" id="resultCov">—</strong>
+            </div>
+
+            <div class="resultBox">
+              <span class="resultLabel">Coefficient of determination (R²)</span>
+              <strong class="resultValue" id="resultR2">—</strong>
+            </div>
+
+          </div>
+
+          <p class="hwSmall" id="interpretation"></p>
+
+        </div>
+
+      </div>
+
+      <div class="hwNote">
+        <strong>Method:</strong> The calculator uses the
+        least-squares formulas based on deviations from
+        the sample means. The divisor n − 1 is used when
+        displaying sample covariance, but it cancels out
+        when calculating the regression coefficients and
+        Pearson correlation.
+      </div>
+
+    </div>
+
+
+    <!-- 1.6 INTERPRETATION -->
+
+    <div class="hwCard">
+
+      <h3>1.6 Interpretation and limitations</h3>
+
+      <p>
+        The correlation coefficient provides a compact
+        description of linear association, while regression
+        provides equations that can be used to estimate
+        one variable from another.
+      </p>
+
+      <p>
+        A correlation close to +1 indicates a strong positive
+        linear association. A value close to −1 indicates
+        a strong negative linear association. A value close
+        to zero indicates weak or absent linear association.
+      </p>
+
+      <p>
+        However, correlation and regression should be
+        interpreted carefully:
+      </p>
+
+      <ul class="hwList">
+
+        <li>
+          <strong>Outliers:</strong> a small number of extreme
+          observations can strongly influence the correlation
+          coefficient and regression line.
+        </li>
+
+        <li>
+          <strong>Nonlinear relationships:</strong> Pearson
+          correlation may be close to zero even when a strong
+          nonlinear relationship exists.
+        </li>
+
+        <li>
+          <strong>Extrapolation:</strong> using a regression
+          line outside the range of observed data can produce
+          unreliable predictions.
+        </li>
+
+        <li>
+          <strong>Causation:</strong> a statistical association
+          does not establish that one variable causes the other.
+        </li>
+
+        <li>
+          <strong>Choice of variables:</strong> the regression
+          of Y on X and the regression of X on Y are different
+          models and should not be confused.
+        </li>
+
+      </ul>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       EXERCISE 2: INDEPENDENCE
+  ====================================================== -->
+
+  <section class="hwSection">
+
+    <div class="hwSectionHeading">
+      <p class="overline">Part 2 / Probability theory</p>
+      <h2>Independence implies uncorrelation</h2>
+    </div>
+
+
+    <div class="hwCard">
+
+      <h3>2.1 Independence and uncorrelation</h3>
+
+      <p>
+        Independence and uncorrelation are related concepts,
+        but they are not equivalent.
+      </p>
+
+      <p>
+        Two random variables X and Y are independent if
+        knowing the value of one variable does not change
+        the probability distribution of the other.
+      </p>
+
+      <p>
+        Formally, independence means that their joint
+        distribution factorizes into the product of their
+        marginal distributions.
+      </p>
+
+      <div class="hwFormula">
+        P(X ∈ A, Y ∈ B)
+        = P(X ∈ A)P(Y ∈ B)
+      </div>
+
+      <p>
+        This must hold for all suitable measurable sets
+        A and B.
+      </p>
+
+      <p>
+        Two variables are uncorrelated when their covariance
+        is zero:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) = 0
+      </div>
+
+      <p>
+        Provided that both variables have finite, strictly
+        positive variances, zero covariance is equivalent
+        to zero Pearson correlation.
+      </p>
+
+    </div>
+
+
+    <!-- PROOF -->
+
+    <div class="hwCard">
+
+      <h3>2.2 Proof: independence implies uncorrelation</h3>
+
+      <p>
+        We want to prove that if X and Y are independent,
+        then their covariance is zero, assuming that both
+        variables have finite second moments.
+      </p>
+
+      <p>
+        Recall the definition of covariance:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) = E[(X − E[X])(Y − E[Y])]
+      </div>
+
+      <p>
+        Expanding the expression gives:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) = E[XY − XE[Y] − YE[X] + E[X]E[Y]]
+      </div>
+
+      <p>
+        By linearity of expectation:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) =
+        E[XY] − E[X]E[Y] − E[Y]E[X] + E[X]E[Y]
+      </div>
+
+      <p>
+        Simplifying:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) = E[XY] − E[X]E[Y]
+      </div>
+
+      <p>
+        Since X and Y are independent, their joint
+        distribution factorizes. Consequently, the
+        expectation of their product is the product
+        of their expectations:
+      </p>
+
+      <div class="hwFormula">
+        E[XY] = E[X]E[Y]
+      </div>
+
+      <p>
+        Substituting this into the covariance expression:
+      </p>
+
+      <div class="hwFormula">
+        Cov(X,Y) = E[X]E[Y] − E[X]E[Y]
+      </div>
+
+      <p>
+        Therefore:
+      </p>
+
+      <div class="hwFormula">
+        <strong>Cov(X,Y) = 0</strong>
+      </div>
+
+      <p>
+        The Pearson correlation coefficient is defined as:
+      </p>
+
+      <div class="hwFormula">
+        ρ<sub>XY</sub> =
+        Cov(X,Y) / (σ<sub>X</sub>σ<sub>Y</sub>)
+      </div>
+
+      <p>
+        If both variances are strictly positive, the
+        denominator is non-zero. Since the covariance
+        is zero, we obtain:
+      </p>
+
+      <div class="hwFormula">
+        <strong>ρ<sub>XY</sub> = 0</strong>
+      </div>
+
+      <div class="hwConclusion">
+        <h4>Conclusion of the proof</h4>
+
+        <p>
+          If two random variables are independent and
+          have finite second moments, their covariance
+          is zero. If both have positive variance, their
+          Pearson correlation coefficient is also zero.
+        </p>
+
+        <p>
+          Therefore, independence implies uncorrelation.
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- REVERSE IMPLICATION -->
+
+    <div class="hwCard">
+
+      <h3>2.3 Does uncorrelation imply independence?</h3>
+
+      <p>
+        The reverse implication is not generally true.
+        Two variables can have zero correlation and still
+        be statistically dependent.
+      </p>
+
+      <div class="hwExample">
+
+        <h4>Counterexample</h4>
+
+        <p>
+          Let X be a random variable uniformly distributed
+          on the interval [−1, 1], and define:
+        </p>
+
+        <div class="hwFormula">
+          Y = X²
+        </div>
+
+        <p>
+          Clearly, Y depends entirely on X. Knowing X
+          determines Y exactly. Therefore, the variables
+          are not independent.
+        </p>
+
+        <p>
+          However, their covariance is zero.
+        </p>
+
+        <p>
+          First, by symmetry:
+        </p>
+
+        <div class="hwFormula">
+          E[X] = 0
+        </div>
+
+        <p>
+          Since Y = X²:
+        </p>
+
+        <div class="hwFormula">
+          E[Y] = E[X²] = 1/3
+        </div>
+
+        <p>
+          The expected product is:
+        </p>
+
+        <div class="hwFormula">
+          E[XY] = E[X³] = 0
+        </div>
+
+        <p>
+          Therefore:
+        </p>
+
+        <div class="hwFormula">
+          Cov(X,Y) = E[XY] − E[X]E[Y]<br><br>
+          Cov(X,Y) = 0 − 0 × 1/3 = 0
+        </div>
+
+        <p>
+          Both variables have positive finite variance,
+          so their correlation is also zero.
+        </p>
+
+        <div class="hwNote">
+          <strong>Result:</strong> X and Y are dependent,
+          because Y is determined by X, but they are
+          uncorrelated because their covariance is zero.
+        </div>
+
+      </div>
+
+      <p>
+        This example demonstrates that Pearson correlation
+        only measures linear association. It cannot detect
+        every possible form of dependence.
+      </p>
+
+    </div>
+
+
+    <!-- 2.4 SUMMARY -->
+
+    <div class="hwCard">
+
+      <h3>2.4 Summary of the relationship</h3>
+
+      <div class="hwTable">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Independence</th>
+              <th>Uncorrelation</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Definition</td>
+              <td>
+                Joint distribution factorizes into marginal distributions.
+              </td>
+              <td>
+                Covariance is zero.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Linear relationship</td>
+              <td>
+                No statistical dependence of any form.
+              </td>
+              <td>
+                No linear correlation.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Nonlinear dependence</td>
+              <td>
+                Excluded.
+              </td>
+              <td>
+                Still possible.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Implication</td>
+              <td>
+                Implies zero covariance when moments exist.
+              </td>
+              <td>
+                Does not generally imply independence.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+
+    <!-- FINAL CONCLUSION -->
+
+    <div class="hwConclusion">
+
+      <h3>2.5 Overall conclusion</h3>
+
+      <p>
+        Correlation and regression are fundamental tools
+        for analysing relationships between quantitative
+        variables. Pearson's correlation coefficient
+        measures the direction and strength of linear
+        association, while regression provides equations
+        that describe how one variable can be estimated
+        from another.
+      </p>
+
+      <p>
+        For a dataset with two variables, the regression
+        of Y on X and the regression of X on Y can both
+        be calculated using the least-squares method.
+        Their slopes are related to the Pearson correlation
+        coefficient through the identity:
+      </p>
+
+      <div class="hwFormula">
+        b<sub>yx</sub>b<sub>xy</sub> = r²
+      </div>
+
+      <p>
+        Thus, the absolute value of r is the geometric
+        mean of the two regression coefficients, with
+        the sign determined by the direction of the
+        relationship.
+      </p>
+
+      <p>
+        Finally, independence is a stronger condition
+        than uncorrelation. Independent random variables
+        with finite second moments have zero covariance,
+        but zero correlation does not guarantee independence.
+        This distinction is essential when interpreting
+        statistical relationships and drawing conclusions
+        from data.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <span>STATISTICS · MSc CYBERSECURITY</span>
+    <span>HOMEWORK 08</span>
+  </div>
+</footer>
+
+
+<!-- =====================================================
+     CALCULATOR JAVASCRIPT
+====================================================== -->
+
+<script>
+(function () {
+  "use strict";
+
+  const datasetInput = document.getElementById("dataset");
+  const calculateButton = document.getElementById("calculateButton");
+  const exampleButton = document.getElementById("exampleButton");
+  const clearButton = document.getElementById("clearButton");
+  const results = document.getElementById("results");
+  const message = document.getElementById("calculatorMessage");
+
+  const exampleData =
+`1, 2
+2, 3
+3, 5
+4, 4
+5, 6`;
+
+  function formatNumber(value) {
+    if (!Number.isFinite(value)) {
+      return "Undefined";
+    }
+
+    if (Object.is(value, -0)) {
+      value = 0;
+    }
+
+    return Number(value.toPrecision(8)).toString();
+  }
+
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "calculatorMessage " + type;
+  }
+
+
+  function clearMessage() {
+    message.textContent = "";
+    message.className = "calculatorMessage";
+  }
+
+
+  function setResult(id, value) {
+    document.getElementById(id).textContent = value;
+  }
+
+
+  /*
+    Read the dataset.
+
+    Accepted formats:
+      1, 2
+      2, 3
+      3, 5
+
+    Commas, semicolons, tabs and spaces
+    can be used as separators.
+  */
+
+  function parseDataset(text) {
+    const lines = text.split(/\r?\n/);
+    const observations = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+
+      if (line === "") {
+        continue;
+      }
+
+      const parts = line.split(/[,\s;]+/).filter(Boolean);
+
+      if (parts.length !== 2) {
+        if (observations.length === 0 && i === 0) {
+          continue;
+        }
+
+        throw new Error(
+          "Line " + (i + 1) +
+          " must contain exactly two values."
+        );
+      }
+
+      const x = Number(parts[0]);
+      const y = Number(parts[1]);
+
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        if (observations.length === 0 && i === 0) {
+          continue;
+        }
+
+        throw new Error(
+          "Line " + (i + 1) +
+          " contains a value that is not a valid number."
+        );
+      }
+
+      observations.push({ x: x, y: y });
+    }
+
+    if (observations.length < 2) {
+      throw new Error(
+        "Please enter at least two valid pairs of observations."
+      );
+    }
+
+    return observations;
+  }
+
+
+  /*
+    Calculate the means and centered sums.
+
+    Sxx = sum((x - meanX)^2)
+    Syy = sum((y - meanY)^2)
+    Sxy = sum((x - meanX)(y - meanY))
+  */
+
+  function calculateStatistics(data) {
+    const n = data.length;
+
+    const meanX =
+      data.reduce((sum, item) => sum + item.x, 0) / n;
+
+    const meanY =
+      data.reduce((sum, item) => sum + item.y, 0) / n;
+
+    let Sxx = 0;
+    let Syy = 0;
+    let Sxy = 0;
+
+    for (const item of data) {
+      const dx = item.x - meanX;
+      const dy = item.y - meanY;
+
+      Sxx += dx * dx;
+      Syy += dy * dy;
+      Sxy += dx * dy;
+    }
+
+    if (Sxx === 0) {
+      throw new Error(
+        "All X values are identical. The regression and correlation cannot be calculated."
+      );
+    }
+
+    if (Syy === 0) {
+      throw new Error(
+        "All Y values are identical. The regression and correlation cannot be calculated."
+      );
+    }
+
+    const b_yx = Sxy / Sxx;
+    const a_yx = meanY - b_yx * meanX;
+
+    const b_xy = Sxy / Syy;
+    const a_xy = meanX - b_xy * meanY;
+
+    let r = Sxy / Math.sqrt(Sxx * Syy);
+
+    // Protect against tiny floating-point errors.
+    r = Math.max(-1, Math.min(1, r));
+
+    const product = b_yx * b_xy;
+
+    const geometricMean = Math.sqrt(Math.max(0, product));
+
+    const signedGeometricMean =
+      Math.sign(b_yx) * geometricMean;
+
+    const covariance = Sxy / (n - 1);
+
+    const rSquared = r * r;
+
+    return {
+      n,
+      meanX,
+      meanY,
+      Sxx,
+      Syy,
+      Sxy,
+      b_yx,
+      a_yx,
+      b_xy,
+      a_xy,
+      r,
+      product,
+      geometricMean,
+      signedGeometricMean,
+      covariance,
+      rSquared
+    };
+  }
+
+
+  function equationY(a, b) {
+    const sign = b < 0 ? " − " : " + ";
+
+    return "y = " +
+      formatNumber(a) +
+      (b < 0 ? sign : " + ") +
+      formatNumber(Math.abs(b)) +
+      "x";
+  }
+
+
+  function equationX(a, b) {
+    const sign = b < 0 ? " − " : " + ";
+
+    return "x = " +
+      formatNumber(a) +
+      (b < 0 ? sign : " + ") +
+      formatNumber(Math.abs(b)) +
+      "y";
+  }
+
+
+  function getInterpretation(r) {
+    const absoluteR = Math.abs(r);
+
+    let strength;
+
+    if (absoluteR >= 0.9) {
+      strength = "very strong";
+    } else if (absoluteR >= 0.7) {
+      strength = "strong";
+    } else if (absoluteR >= 0.4) {
+      strength = "moderate";
+    } else if (absoluteR >= 0.2) {
+      strength = "weak";
+    } else {
+      strength = "very weak";
+    }
+
+    let direction;
+
+    if (r > 0) {
+      direction = "positive";
+    } else if (r < 0) {
+      direction = "negative";
+    } else {
+      direction = "no linear";
+    }
+
+    if (r === 0) {
+      return "The dataset shows no linear correlation. " +
+        "This does not rule out a nonlinear relationship.";
+    }
+
+    return "The dataset shows a " + strength + " " +
+      direction + " linear association. " +
+      "Correlation alone does not establish causation.";
+  }
+
+
+  function displayResults(stats) {
+    setResult("resultN", stats.n);
+    setResult("resultR", formatNumber(stats.r));
+
+    setResult("resultMeanX", formatNumber(stats.meanX));
+    setResult("resultMeanY", formatNumber(stats.meanY));
+
+    setResult("resultByx", formatNumber(stats.b_yx));
+    setResult("resultBxy", formatNumber(stats.b_xy));
+
+    setResult(
+      "equationY",
+      equationY(stats.a_yx, stats.b_yx)
+    );
+
+    setResult(
+      "equationX",
+      equationX(stats.a_xy, stats.b_xy)
+    );
+
+    setResult(
+      "resultCov",
+      formatNumber(stats.covariance)
+    );
+
+    setResult(
+      "resultR2",
+      formatNumber(stats.rSquared)
+    );
+
+    const verification = document.getElementById("verification");
+
+    verification.innerHTML =
+      "First, multiply the two regression coefficients:<br>" +
+      "<strong>b<sub>yx</sub> × b<sub>xy</sub> = " +
+      formatNumber(stats.product) +
+      "</strong><br><br>" +
+
+      "Then calculate their geometric mean:<br>" +
+      "<strong>√(b<sub>yx</sub> × b<sub>xy</sub>) = " +
+      formatNumber(stats.geometricMean) +
+      "</strong><br><br>" +
+
+      "The signed geometric mean is:<br>" +
+      "<strong>" +
+      formatNumber(stats.signedGeometricMean) +
+      "</strong><br><br>" +
+
+      "Pearson correlation coefficient:<br>" +
+      "<strong>r = " + formatNumber(stats.r) + "</strong><br><br>" +
+
+      (
+        Math.abs(stats.signedGeometricMean - stats.r) < 1e-10
+          ? "✓ Verification successful: the signed geometric mean equals r."
+          : "The two values differ beyond the expected numerical tolerance."
+      );
+
+    document.getElementById("interpretation").textContent =
+      getInterpretation(stats.r);
+
+    results.classList.add("visible");
+  }
+
+
+  function calculate() {
+    clearMessage();
+
+    try {
+      const data = parseDataset(datasetInput.value);
+      const stats = calculateStatistics(data);
+
+      displayResults(stats);
+
+      showMessage(
+        "Calculation completed successfully using " +
+        stats.n + " observations.",
+        "success"
+      );
+
+    } catch (error) {
+      results.classList.remove("visible");
+      showMessage(error.message, "error");
+    }
+  }
+
+
+  // Button: calculate the entered dataset.
+  calculateButton.addEventListener("click", calculate);
+
+
+  // Button: restore the example dataset and calculate it.
+  exampleButton.addEventListener("click", function () {
+    datasetInput.value = exampleData;
+    calculate();
+  });
+
+
+  // Button: clear the input and results.
+  clearButton.addEventListener("click", function () {
+    datasetInput.value = "";
+    results.classList.remove("visible");
+    clearMessage();
+    datasetInput.focus();
+  });
+
+
+  // Calculate the example automatically when the page loads.
+  calculate();
+
+})();
+</script>
+
+</body>
+</html>
