@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 9 | Statistics</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .hw9-intro {
+      max-width: 760px;
+      line-height: 1.75;
+    }
+
+    .hw9-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .hw9-panel {
+      background: var(--paper, #fff);
+      border: 1px solid var(--line, #dedbd4);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .hw9-panel h3 {
+      margin-top: 0;
+    }
+
+    .hw9-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .hw9-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hw9-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hw9-field input,
+    .hw9-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 11px;
+      border: 1px solid var(--line, #ccc);
+      background: var(--paper, #fff);
+      color: inherit;
+      font: inherit;
+    }
+
+    .hw9-field textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .hw9-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 16px 0;
+    }
+
+    .hw9-button {
+      border: 1px solid var(--ink, #292929);
+      padding: 10px 16px;
+      background: var(--ink, #292929);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .hw9-button.secondary {
+      background: transparent;
+      color: inherit;
+    }
+
+    .hw9-button:hover {
+      opacity: 0.82;
+    }
+
+    .hw9-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .hw9-stat {
+      border: 1px solid var(--line, #dedbd4);
+      padding: 13px;
+      min-width: 0;
+    }
+
+    .hw9-stat span {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.72;
+      margin-bottom: 6px;
+    }
+
+    .hw9-stat strong {
+      font-size: 1.15rem;
+      overflow-wrap: anywhere;
+    }
+
+    .hw9-chart {
+      display: block;
+      width: 100%;
+      height: 310px;
+      margin-top: 12px;
+    }
+
+    .hw9-note {
+      border-left: 3px solid var(--ink, #292929);
+      padding: 10px 15px;
+      margin: 18px 0;
+      background: rgba(120, 120, 120, 0.07);
+      line-height: 1.65;
+    }
+
+    .hw9-equation {
+      overflow-x: auto;
+      padding: 13px 15px;
+      margin: 13px 0;
+      background: rgba(120, 120, 120, 0.07);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hw9-result {
+      padding: 14px;
+      margin-top: 14px;
+      border: 1px solid var(--line, #dedbd4);
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .hw9-result.error {
+      border-color: #b94a48;
+      color: #a52e2b;
+    }
+
+    .hw9-result.success {
+      border-left: 3px solid #477b59;
+    }
+
+    .hw9-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    .hw9-table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 420px;
+      font-size: 0.92rem;
+    }
+
+    .hw9-table th,
+    .hw9-table td {
+      border-bottom: 1px solid var(--line, #dedbd4);
+      padding: 10px;
+      text-align: left;
+    }
+
+    .hw9-table th {
+      font-weight: 650;
+    }
+
+    .hw9-small {
+      font-size: 0.86rem;
+      opacity: 0.78;
+      line-height: 1.6;
+    }
+
+    .hw9-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 760px) {
+      .hw9-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hw9-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .hw9-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hw9-chart {
+        height: 270px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="siteRail">
+    <div class="railIdentity">
+      <div class="railMark">S</div>
+      <div>
+        <strong>Statistics</strong>
+        <span>Cybersecurity MSc</span>
+      </div>
+    </div>
+
+    <nav class="railNav" aria-label="Coursework navigation">
+      <a href="index.html">
+        <span class="railNum">00</span> Overview
+      </a>
+      <a href="homework1.html">
+        <span class="railNum">01</span> Homework 1
+      </a>
+      <a href="homework2.html">
+        <span class="railNum">02</span> Homework 2
+      </a>
+      <a href="homework2-0.html">
+        <span class="railNum">03</span> Homework 2.0
+      </a>
+      <a href="homework4.html">
+        <span class="railNum">04</span> Homework 4
+      </a>
+      <a href="homework4-0.html">
+        <span class="railNum">04.0</span> Homework 4.0
+      </a>
+      <a href="homework5.html">
+        <span class="railNum">05</span> Homework 5
+      </a>
+      <a href="homework6.html">
+        <span class="railNum">06</span> Homework 6
+      </a>
+      <a href="homework7.html">
+        <span class="railNum">07</span> Homework 7
+      </a>
+      <a href="homework8.html">
+        <span class="railNum">08</span> Homework 8
+      </a>
+      <a class="active" href="homework9.html" aria-current="page">
+        <span class="railNum">09</span> Homework 9
+      </a>
+    </nav>
+
+    <div class="railFoot">Probability · Statistics · Mathematical Methods</div>
+  </aside>
+
+  <main class="wrap">
+    <div class="documentHeader">
+  <span>HOMEWORK / 09</span>
+  <span>MSc CYBERSECURITY · STATISTICS</span>
+</div>
+
+<section class="hwIntro">
+  <p class="overline">Probability / stochastic processes</p>
+
+  <h1>
+    Poisson processes and <em>quadratic regression</em><span class="period">.</span>
+  </h1>
+
+  <p class="lead">
+    This assignment studies the waiting-time structure of a Poisson
+    process, the Cauchy–Schwarz inequality, and the use of a quadratic
+    model in least-squares regression.
+  </p>
+</section>
+
+    <!-- EXERCISE 1 -->
+    <section class="section" id="poisson">
+      <p class="sectionKicker">EXERCISE 01</p>
+      <h2>Simulation of a Poisson process</h2>
+
+      <p>
+        A Poisson process is a counting process that models events occurring
+        randomly and independently over time at a constant average rate
+        <em>λ</em>. Examples include incoming network requests, system
+        failures, and security events recorded over a period of time.
+      </p>
+
+      <div class="hw9-equation">
+        N(t) ~ Poisson(λt), &nbsp;&nbsp; E[N(t)] = λt, &nbsp;&nbsp;
+        Var(N(t)) = λt.
+      </div>
+
+      <h3>1.1 Simulation parameters</h3>
+      <p>
+        The simulation generates independent Poisson-process trajectories.
+        For each trajectory, it generates exponential interarrival times
+        and adds them to obtain the arrival times. The histogram of all
+        interarrival times is compared with the exponential density. The
+        distribution of the selected <em>n</em>-th arrival time is compared
+        with the corresponding Erlang density.
+      </p>
+
+      <div class="hw9-controls">
+        <div class="hw9-field">
+          <label for="poissonLambda">Rate λ</label>
+          <input id="poissonLambda" type="number" min="0.01" max="100"
+                 step="0.1" value="2">
+        </div>
+
+        <div class="hw9-field">
+          <label for="poissonPaths">Number of trajectories</label>
+          <input id="poissonPaths" type="number" min="100" max="50000"
+                 step="100" value="5000">
+        </div>
+
+        <div class="hw9-field">
+          <label for="arrivalOrder">Arrival order n</label>
+          <input id="arrivalOrder" type="number" min="1" max="30"
+                 step="1" value="5">
+        </div>
+      </div>
+
+      <div class="hw9-actions">
+        <button class="hw9-button" id="runPoisson" type="button">
+          Run simulation
+        </button>
+      </div>
+
+      <div id="poissonMessage" class="hw9-result" aria-live="polite">
+        The simulation is ready. Press “Run simulation” to generate the
+        empirical distributions.
+      </div>
+
+      <h3>1.2 Interarrival-time distribution</h3>
+      <p>
+        The interarrival time is the time between two consecutive events.
+        For a Poisson process with rate λ, it follows an exponential
+        distribution with parameter λ.
+      </p>
+
+      <div class="hw9-panel">
+        <canvas id="interarrivalChart" class="hw9-chart"
+                role="img"
+                aria-label="Histogram of simulated interarrival times and theoretical exponential density">
+        </canvas>
+        <p class="hw9-small">
+          Bars represent the empirical density. The curve represents the
+          theoretical exponential probability density function.
+        </p>
+      </div>
+
+      <div class="hw9-stats">
+        <div class="hw9-stat">
+          <span>Empirical mean</span>
+          <strong id="interMean">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Theoretical mean</span>
+          <strong id="interMeanTheory">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Empirical variance</span>
+          <strong id="interVariance">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Theoretical variance</span>
+          <strong id="interVarianceTheory">—</strong>
+        </div>
+      </div>
+
+      <h3>1.3 Arrival-time distribution</h3>
+      <p>
+        Let T<sub>n</sub> be the time at which the <em>n</em>-th event occurs.
+        It is the sum of the first <em>n</em> interarrival times. Its
+        distribution is a Gamma distribution with integer shape parameter
+        <em>n</em>, also known as the Erlang distribution.
+      </p>
+
+      <div class="hw9-panel">
+        <canvas id="arrivalChart" class="hw9-chart"
+                role="img"
+                aria-label="Histogram of simulated nth arrival times and theoretical Erlang density">
+        </canvas>
+        <p class="hw9-small">
+          Bars represent the empirical density of the selected arrival time.
+          The curve represents the theoretical Erlang probability density
+          function.
+        </p>
+      </div>
+
+      <div class="hw9-stats">
+        <div class="hw9-stat">
+          <span>Empirical mean</span>
+          <strong id="arrivalMean">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Theoretical mean</span>
+          <strong id="arrivalMeanTheory">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Empirical variance</span>
+          <strong id="arrivalVariance">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Theoretical variance</span>
+          <strong id="arrivalVarianceTheory">—</strong>
+        </div>
+      </div>
+
+      <h3>1.4 Theoretical results and proofs</h3>
+
+      <h4>A. Interarrival times are exponentially distributed</h4>
+      <p>
+        Let T<sub>1</sub> be the time of the first arrival. The event
+        T<sub>1</sub> &gt; t means that no event has occurred during the
+        interval [0,t]. Since the number of events in this interval follows
+        a Poisson distribution,
+      </p>
+
+      <div class="hw9-equation">
+        P(T<sub>1</sub> &gt; t)
+        = P(N(t) = 0)
+        = e<sup>−λt</sup>, &nbsp; t ≥ 0.
+      </div>
+
+      <p>
+        Therefore, the cumulative distribution function is
+      </p>
+
+      <div class="hw9-equation">
+        F<sub>T₁</sub>(t) = 1 − e<sup>−λt</sup>, &nbsp; t ≥ 0.
+      </div>
+
+      <p>
+        Differentiating the CDF gives the probability density function:
+      </p>
+
+      <div class="hw9-equation">
+        f<sub>T₁</sub>(t) = λe<sup>−λt</sup>, &nbsp; t ≥ 0.
+      </div>
+
+      <p>
+        Thus, T<sub>1</sub> follows an exponential distribution with rate
+        λ. The independent and stationary increments property of a
+        homogeneous Poisson process means that the waiting times between
+        subsequent events have the same distribution and are independent.
+        Consequently,
+      </p>
+
+      <div class="hw9-equation">
+        X<sub>1</sub>, X<sub>2</sub>, … are i.i.d.
+        Exp(λ).
+      </div>
+
+      <p>
+        For an exponential random variable, the mean and variance are
+      </p>
+
+      <div class="hw9-equation">
+        E[X<sub>i</sub>] = 1/λ,
+        &nbsp;&nbsp;
+        Var(X<sub>i</sub>) = 1/λ².
+      </div>
+
+      <h4>B. Arrival times follow an Erlang distribution</h4>
+      <p>
+        The time of the <em>n</em>-th arrival is the sum of the first
+        <em>n</em> independent interarrival times:
+      </p>
+
+      <div class="hw9-equation">
+        T<sub>n</sub> = X<sub>1</sub> + X<sub>2</sub> + … + X<sub>n</sub>.
+      </div>
+
+      <p>
+        Since the interarrival times are independent exponential random
+        variables with the same rate, their sum follows a Gamma distribution
+        with shape n and rate λ. Its density is
+      </p>
+
+      <div class="hw9-equation">
+        f<sub>Tₙ</sub>(t) =
+        [λ<sup>n</sup> t<sup>n−1</sup> e<sup>−λt</sup>]
+        / (n−1)!, &nbsp; t ≥ 0.
+      </div>
+
+      <p>
+        This result can also be proved by induction using convolution.
+        For n = 1, the density is the exponential density already derived.
+        Suppose the formula holds for T<sub>n</sub>. Since
+        T<sub>n+1</sub> = T<sub>n</sub> + X<sub>n+1</sub>, independence gives
+      </p>
+
+      <div class="hw9-equation">
+        f<sub>Tₙ₊₁</sub>(t)
+        = ∫₀ᵗ f<sub>Tₙ</sub>(u) λe<sup>−λ(t−u)</sup> du.
+      </div>
+
+      <p>Substituting the induction hypothesis:</p>
+
+      <div class="hw9-equation">
+        f<sub>Tₙ₊₁</sub>(t)
+        = [λ<sup>n+1</sup>e<sup>−λt</sup>/(n−1)!]
+        ∫₀ᵗ u<sup>n−1</sup> du
+        <br>
+        = [λ<sup>n+1</sup>t<sup>n</sup>e<sup>−λt</sup>]/n!.
+      </div>
+
+      <p>
+        This is the required formula for n+1, so the result holds for every
+        positive integer n.
+      </p>
+
+      <p>
+        By additivity of expectation and, for independent random variables,
+        additivity of variance,
+      </p>
+
+      <div class="hw9-equation">
+        E[T<sub>n</sub>] = n/λ,
+        &nbsp;&nbsp;
+        Var(T<sub>n</sub>) = n/λ².
+      </div>
+
+      <h4>C. Connection with the Poisson counting distribution</h4>
+      <p>
+        The event that the n-th arrival has occurred by time t is the event
+        that at least n arrivals have occurred by time t. Therefore,
+      </p>
+
+      <div class="hw9-equation">
+        P(T<sub>n</sub> ≤ t) = P(N(t) ≥ n)
+        = 1 − e<sup>−λt</sup>
+        Σ<sub>k=0</sub><sup>n−1</sup> (λt)<sup>k</sup>/k!.
+      </div>
+
+      <p>
+        This is the CDF of the Erlang distribution and agrees with the
+        density derived above.
+      </p>
+
+      <div class="hw9-note">
+        <strong>Interpretation of the simulation.</strong>
+        The empirical histograms should approach the theoretical density
+        curves as the number of simulated trajectories increases. The
+        empirical means and variances should also become closer to their
+        theoretical values. Small differences are expected because the
+        simulation uses a finite random sample.
+      </div>
+    </section>
+
+    <!-- CAUCHY SCHWARZ -->
+    <section class="section" id="cauchy-schwarz">
+      <p class="sectionKicker">EXERCISE 1.B</p>
+      <h2>Cauchy–Schwarz inequality</h2>
+
+      <p>
+        For any two vectors x and y in a real Euclidean space, the
+        Cauchy–Schwarz inequality states that
+      </p>
+
+      <div class="hw9-equation">
+        |x · y| ≤ ||x|| ||y||.
+      </div>
+
+      <h3>Proof</h3>
+      <p>
+        If y = 0, the inequality is immediate. Otherwise, consider the
+        squared norm of the vector x − ty, where t is any real number.
+        A squared norm cannot be negative, so
+      </p>
+
+      <div class="hw9-equation">
+        ||x − ty||² ≥ 0.
+      </div>
+
+      <p>Expanding the dot product gives</p>
+
+      <div class="hw9-equation">
+        ||x||² − 2t(x · y) + t²||y||² ≥ 0.
+      </div>
+
+      <p>
+        This is a quadratic polynomial in t. Since it is non-negative for
+        every real t, its discriminant cannot be positive:
+      </p>
+
+      <div class="hw9-equation">
+        [−2(x · y)]² − 4||y||²||x||² ≤ 0.
+      </div>
+
+      <p>Rearranging gives</p>
+
+      <div class="hw9-equation">
+        (x · y)² ≤ ||x||²||y||².
+      </div>
+
+      <p>Taking square roots proves the inequality:</p>
+
+      <div class="hw9-equation">
+        <strong>|x · y| ≤ ||x|| ||y||.</strong>
+      </div>
+
+      <p>
+        Equality holds if and only if the two vectors are linearly
+        dependent, meaning that one is a scalar multiple of the other
+        (including the case where one vector is zero).
+      </p>
+
+      <h3>Connection with Pearson correlation</h3>
+      <p>
+        Given observations x<sub>i</sub> and y<sub>i</sub>, define their
+        centered vectors as
+      </p>
+
+      <div class="hw9-equation">
+        u = (x₁ − x̄, …, xₙ − x̄),
+        &nbsp;&nbsp;
+        v = (y₁ − ȳ, …, yₙ − ȳ).
+      </div>
+
+      <p>
+        Pearson's correlation coefficient is the normalized dot product
+        of these centered vectors:
+      </p>
+
+      <div class="hw9-equation">
+        r = (u · v)/(||u|| ||v||).
+      </div>
+
+      <p>
+        Applying Cauchy–Schwarz to u and v gives
+      </p>
+
+      <div class="hw9-equation">
+        |u · v| ≤ ||u|| ||v||
+        &nbsp; ⟹ &nbsp;
+        <strong>−1 ≤ r ≤ 1.</strong>
+      </div>
+
+      <p>
+        Therefore, the Cauchy–Schwarz inequality guarantees that Pearson's
+        correlation coefficient is always between −1 and 1, provided both
+        variables have non-zero variance. Equality occurs when the
+        observations lie exactly on a straight line.
+      </p>
+
+      <h3>Optional generalization: Hölder's inequality</h3>
+      <p>
+        Hölder's inequality generalizes Cauchy–Schwarz. For conjugate
+        exponents p and q, where p &gt; 1 and 1/p + 1/q = 1,
+      </p>
+
+      <div class="hw9-equation">
+        Σ<sub>i</sub> |x<sub>i</sub>y<sub>i</sub>|
+        ≤
+        (Σ<sub>i</sub>|x<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup>
+        (Σ<sub>i</sub>|y<sub>i</sub>|<sup>q</sup>)<sup>1/q</sup>.
+      </div>
+
+      <p>
+        When p = q = 2, Hölder's inequality becomes the Cauchy–Schwarz
+        inequality. It is useful for bounding sums and products in
+        probability theory, statistics, and functional analysis.
+      </p>
+    </section>
+
+    <!-- EXERCISE 2 -->
+    <section class="section" id="quadratic-regression">
+      <p class="sectionKicker">EXERCISE 02</p>
+      <h2>Quadratic regression</h2>
+
+      <p>
+        In ordinary linear regression, the relationship between the
+        independent variable x and the dependent variable y is represented
+        by a straight line. In this exercise, the model is replaced by a
+        parabola:
+      </p>
+
+      <div class="hw9-equation">
+        ŷ = a + bx + cx².
+      </div>
+
+      <p>
+        The coefficients a, b, and c are estimated using the least-squares
+        method. The objective is to minimize the sum of squared residuals:
+      </p>
+
+      <div class="hw9-equation">
+        SSE = Σ<sub>i=1</sub><sup>n</sup>
+        [y<sub>i</sub> − (a + bx<sub>i</sub> + cx<sub>i</sub>²)]².
+      </div>
+
+      <h3>2.1 Interactive quadratic regression</h3>
+      <p>
+        Enter a dataset below, with one x,y pair on each line. The calculator
+        estimates both the linear and quadratic models and compares their
+        coefficients of determination with the square of Pearson's
+        correlation coefficient.
+      </p>
+
+      <div class="hw9-field">
+        <label for="regressionData">Dataset (x,y)</label>
+        <textarea id="regressionData" spellcheck="false">-3, 9.4
+-2, 4.2
+-1, 1.3
+0, 0.2
+1, 1.1
+2, 4.3
+3, 9.2</textarea>
+      </div>
+
+      <p class="hw9-small">
+        Use commas, spaces, or semicolons to separate x and y. A header
+        row is optional. At least three distinct x-values are required
+        for a quadratic fit.
+      </p>
+
+      <div class="hw9-actions">
+        <button class="hw9-button" id="calculateRegression" type="button">
+          Calculate regression
+        </button>
+        <button class="hw9-button secondary" id="restoreRegression"
+                type="button">
+          Restore example
+        </button>
+        <button class="hw9-button secondary" id="clearRegression"
+                type="button">
+          Clear
+        </button>
+      </div>
+
+      <div id="regressionMessage" class="hw9-result" aria-live="polite">
+        The example dataset is ready. Press “Calculate regression” to
+        calculate the models.
+      </div>
+
+      <div class="hw9-grid">
+        <div class="hw9-panel">
+          <h3>Quadratic model</h3>
+          <p id="quadraticEquation" class="hw9-equation">—</p>
+          <p class="hw9-small">
+            Model: ŷ = a + bx + cx²
+          </p>
+        </div>
+        <div class="hw9-panel">
+          <h3>Linear model</h3>
+          <p id="linearEquation" class="hw9-equation">—</p>
+          <p class="hw9-small">
+            Model: ŷ = α + βx
+          </p>
+        </div>
+      </div>
+
+      <div class="hw9-stats">
+        <div class="hw9-stat">
+          <span>Quadratic R²</span>
+          <strong id="quadraticR2">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Linear R²</span>
+          <strong id="linearR2">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Pearson r</span>
+          <strong id="pearsonR">—</strong>
+        </div>
+        <div class="hw9-stat">
+          <span>Pearson r²</span>
+          <strong id="pearsonR2">—</strong>
+        </div>
+      </div>
+
+      <div id="regressionInterpretation" class="hw9-result">
+        The regression interpretation will appear here.
+      </div>
+
+      <h3>2.2 Coefficient of determination</h3>
+      <p>
+        The coefficient of determination measures the proportion of the
+        variation in y that is explained by the regression model. For a
+        model containing an intercept, it is defined as
+      </p>
+
+      <div class="hw9-equation">
+        R² = 1 − SSE/SST,
+        &nbsp;&nbsp;
+        SST = Σ(y<sub>i</sub> − ȳ)².
+      </div>
+
+      <p>
+        Here, SSE is the sum of squared residuals and SST is the total sum
+        of squares. A value of R² close to 1 indicates that the fitted
+        model explains a large proportion of the observed variation in y.
+        A value close to 0 indicates that it explains little of that
+        variation.
+      </p>
+
+      <h3>2.3 Differences between linear and quadratic regression</h3>
+
+      <div class="hw9-table-wrap">
+        <table class="hw9-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Linear regression</th>
+              <th>Quadratic regression</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Model</td>
+              <td>ŷ = a + bx</td>
+              <td>ŷ = a + bx + cx²</td>
+            </tr>
+            <tr>
+              <td>Shape</td>
+              <td>Straight line</td>
+              <td>Parabola</td>
+            </tr>
+            <tr>
+              <td>Parameters</td>
+              <td>2</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Relationship</td>
+              <td>Constant slope</td>
+              <td>Slope changes with x</td>
+            </tr>
+            <tr>
+              <td>R²</td>
+              <td>Equal to Pearson r²</td>
+              <td>Not generally equal to Pearson r²</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        A quadratic model can represent curved relationships that a
+        straight line cannot capture. For example, a dataset may have a
+        strong U-shaped relationship. In such a case, Pearson's
+        correlation between x and y can be close to zero even though a
+        quadratic model explains much of the variation in y.
+      </p>
+
+      <h3>2.4 Does quadratic R² equal Pearson r²?</h3>
+      <p>
+        In simple linear regression with an intercept and one predictor,
+        the coefficient of determination is exactly the square of
+        Pearson's correlation coefficient:
+      </p>
+
+      <div class="hw9-equation">
+        R²<sub>linear</sub> = r<sub>xy</sub>².
+      </div>
+
+      <p>
+        This identity holds because the fitted values in simple linear
+        regression are obtained by projecting y onto the centered x
+        direction. The squared correlation measures exactly the
+        proportion of variation explained by that projection.
+      </p>
+
+      <p>
+        In quadratic regression, the model uses both x and x². Its fitted
+        values are therefore not generally determined by the linear
+        correlation between x and y. Consequently,
+      </p>
+
+      <div class="hw9-equation">
+        R²<sub>quadratic</sub> ≠ r<sub>xy</sub>²
+        &nbsp; in general.
+      </div>
+
+      <p>
+        Since the quadratic model contains the linear model as a special
+        case (by setting c = 0), adding the x² term cannot increase the
+        minimum training SSE. Therefore, for the same dataset,
+      </p>
+
+      <div class="hw9-equation">
+        R²<sub>quadratic</sub> ≥ R²<sub>linear</sub>
+        = r<sub>xy</sub>².
+      </div>
+
+      <h4>When can they be equal?</h4>
+      <p>
+        For ordinary least-squares regression with an intercept, quadratic
+        R² equals Pearson r² when adding x² does not improve the fit beyond
+        the linear model. In a non-degenerate dataset, this occurs when
+        the fitted coefficient of x² is zero:
+      </p>
+
+      <div class="hw9-equation">
+        c = 0
+        &nbsp; ⟹ &nbsp;
+        R²<sub>quadratic</sub> = R²<sub>linear</sub> = r².
+      </div>
+
+      <p>
+        More generally, equality occurs when the x² term contributes no
+        additional explanatory power after accounting for the intercept
+        and x. Degenerate datasets, where the predictors are linearly
+        dependent, also require special treatment because the quadratic
+        coefficients may not be uniquely identifiable.
+      </p>
+
+      <h4>Example: a parabolic relationship</h4>
+      <p>
+        Consider a dataset approximately following y = x². If the x-values
+        are symmetric around zero, positive and negative values of x
+        balance each other. Pearson's correlation can consequently be
+        close to zero, despite the strong parabolic relationship.
+      </p>
+
+      <div class="hw9-note">
+        <strong>Important distinction:</strong>
+        A high quadratic R² does not mean that x and y have a strong
+        linear correlation. It means that the quadratic model explains
+        much of the variation in y. R² also does not penalize the addition
+        of predictors, so a higher training R² alone is not sufficient
+        evidence that the more complex model is preferable.
+      </div>
+
+      <h3>2.5 Conclusion</h3>
+      <p>
+        Quadratic regression extends linear regression by allowing the
+        relationship between two variables to curve. Its coefficient of
+        determination measures the proportion of variation explained by
+        the full quadratic model. Unlike simple linear regression, this
+        value is not generally equal to the square of Pearson's
+        correlation coefficient. The two values coincide when the
+        quadratic term provides no additional explanatory power. This
+        demonstrates why correlation and regression fit should be
+        interpreted according to the type of relationship being studied.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>STATISTICS / HOMEWORK 09</p>
+      <p>Poisson processes · Inequalities · Regression</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // ---------------------------------------------------------
+      // Shared helpers
+      // ---------------------------------------------------------
+
+      const $ = (id) => document.getElementById(id);
+
+      function formatNumber(value, digits = 5) {
+        if (!Number.isFinite(value)) return "—";
+        if (Math.abs(value) < 1e-10) return "0";
+        return Number(value).toFixed(digits);
+      }
+
+      function sampleMean(values) {
+        return values.reduce((sum, value) => sum + value, 0) /
+          values.length;
+      }
+
+      function sampleVariance(values, mean) {
+        if (values.length < 2) return 0;
+        return values.reduce(
+          (sum, value) => sum + (value - mean) ** 2, 0
+        ) / (values.length - 1);
+      }
+
+      function setMessage(id, message, type = "") {
+        const element = $(id);
+        element.textContent = message;
+        element.className = "hw9-result" + (type ? " " + type : "");
+      }
+
+      // ---------------------------------------------------------
+      // Exercise 1: Poisson process simulation
+      // ---------------------------------------------------------
+
+      function exponentialSample(lambda) {
+        // Inverse transform sampling for Exp(lambda).
+        return -Math.log(1 - Math.random()) / lambda;
+      }
+
+      function factorialLog(n) {
+        let result = 0;
+        for (let i = 2; i <= n; i++) {
+          result += Math.log(i);
+        }
+        return result;
+      }
+
+      function exponentialPDF(x, lambda) {
+        return x < 0 ? 0 : lambda * Math.exp(-lambda * x);
+      }
+
+      function erlangPDF(x, n, lambda) {
+        if (x < 0) return 0;
+        if (x === 0) return n === 1 ? lambda : 0;
+
+        const logDensity =
+          n * Math.log(lambda) +
+          (n - 1) * Math.log(x) -
+          lambda * x -
+          factorialLog(n - 1);
+
+        return Math.exp(logDensity);
+      }
+
+      function drawHistogram(canvas, values, pdf, xMax, title) {
+        const width = canvas.clientWidth || 700;
+        const height = canvas.clientHeight || 310;
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const margin = {
+          left: 58,
+          right: 18,
+          top: 34,
+          bottom: 42
+        };
+
+        const plotWidth = width - margin.left - margin.right;
+        const plotHeight = height - margin.top - margin.bottom;
+        const bins = 36;
+        const binWidth = xMax / bins;
+        const counts = new Array(bins).fill(0);
+
+        values.forEach((value) => {
+          if (value >= 0 && value < xMax) {
+            const index = Math.min(
+              bins - 1,
+              Math.floor(value / binWidth)
+            );
+            counts[index]++;
+          }
+        });
+
+        const densities = counts.map(
+          (count) => count / (values.length * binWidth)
+        );
+
+        const curve = [];
+        let maximum = Math.max(...densities, 0);
+
+        for (let i = 0; i <= 180; i++) {
+          const x = (i / 180) * xMax;
+          const y = pdf(x);
+          curve.push({ x, y });
+          maximum = Math.max(maximum, y);
+        }
+
+        const yMax = maximum * 1.18 || 1;
+
+        const xPixel = (x) =>
+          margin.left + (x / xMax) * plotWidth;
+
+        const yPixel = (y) =>
+          margin.top + plotHeight - (y / yMax) * plotHeight;
+
+        // Title
+        ctx.fillStyle = "#292929";
+        ctx.font = "600 14px Arial";
+        ctx.textAlign = "left";
+        ctx.fillText(title, margin.left, 20);
+
+        // Grid and y-axis labels
+        ctx.font = "11px Arial";
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#777";
+
+        for (let i = 0; i <= 4; i++) {
+          const value = (yMax * i) / 4;
+          const y = yPixel(value);
+
+          ctx.strokeStyle = "#dedbd4";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, y);
+          ctx.lineTo(width - margin.right, y);
+          ctx.stroke();
+
+          ctx.fillText(value.toFixed(2), margin.left - 8, y + 4);
+        }
+
+        // Histogram bars
+        ctx.fillStyle = "#a9b5b0";
+
+        densities.forEach((density, index) => {
+          const x0 = xPixel(index * binWidth);
+          const x1 = xPixel((index + 1) * binWidth);
+          const y = yPixel(density);
+
+          ctx.fillRect(
+            x0 + 1,
+            y,
+            Math.max(1, x1 - x0 - 2),
+            margin.top + plotHeight - y
+          );
+        });
+
+        // Theoretical density curve
+        ctx.beginPath();
+        ctx.strokeStyle = "#a24f36";
+        ctx.lineWidth = 2.5;
+
+        curve.forEach((point, index) => {
+          const x = xPixel(point.x);
+          const y = yPixel(point.y);
+
+          if (index === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+
+        ctx.stroke();
+
+        // X-axis
+        ctx.strokeStyle = "#555";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(margin.left, margin.top + plotHeight);
+        ctx.lineTo(width - margin.right, margin.top + plotHeight);
+        ctx.stroke();
+
+        // X-axis labels
+        ctx.fillStyle = "#777";
+        ctx.textAlign = "center";
+
+        for (let i = 0; i <= 4; i++) {
+          const value = (xMax * i) / 4;
+          ctx.fillText(
+            value.toFixed(2),
+            xPixel(value),
+            height - 19
+          );
+        }
+
+        // Legend
+        const legendY = height - 3;
+        ctx.fillStyle = "#a9b5b0";
+        ctx.fillRect(margin.left + 4, legendY - 9, 12, 8);
+
+        ctx.fillStyle = "#555";
+        ctx.textAlign = "left";
+        ctx.font = "11px Arial";
+        ctx.fillText("Empirical density", margin.left + 21, legendY);
+
+        ctx.strokeStyle = "#a24f36";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(margin.left + 150, legendY - 5);
+        ctx.lineTo(margin.left + 168, legendY - 5);
+        ctx.stroke();
+
+        ctx.fillStyle = "#555";
+        ctx.fillText("Theoretical density", margin.left + 174, legendY);
+      }
+
+      function runPoissonSimulation() {
+        const lambda = Number($("poissonLambda").value);
+        const paths = Number($("poissonPaths").value);
+        const n = Number($("arrivalOrder").value);
+
+        if (!Number.isFinite(lambda) || lambda <= 0 ||
+            lambda > 100) {
+          setMessage(
+            "poissonMessage",
+            "Enter a rate λ greater than 0 and no greater than 100.",
+            "error"
+          );
+          return;
+        }
+
+        if (!Number.isInteger(paths) || paths < 100 ||
+            paths > 50000) {
+          setMessage(
+            "poissonMessage",
+            "Use between 100 and 50,000 trajectories.",
+            "error"
+          );
+          return;
+        }
+
+        if (!Number.isInteger(n) || n < 1 || n > 30) {
+          setMessage(
+            "poissonMessage",
+            "The arrival order n must be an integer from 1 to 30.",
+            "error"
+          );
+          return;
+        }
+
+        const interarrivals = [];
+        const nthArrivalTimes = [];
+
+        for (let path = 0; path < paths; path++) {
+          let arrivalTime = 0;
+
+          for (let event = 0; event < n; event++) {
+            const waitingTime = exponentialSample(lambda);
+            interarrivals.push(waitingTime);
+            arrivalTime += waitingTime;
+          }
+
+          nthArrivalTimes.push(arrivalTime);
+        }
+
+        const interMean = sampleMean(interarrivals);
+        const interVariance =
+          sampleVariance(interarrivals, interMean);
+
+        const arrivalMean = sampleMean(nthArrivalTimes);
+        const arrivalVariance =
+          sampleVariance(nthArrivalTimes, arrivalMean);
+
+        const theoreticalInterMean = 1 / lambda;
+        const theoreticalInterVariance = 1 / (lambda ** 2);
+
+        const theoreticalArrivalMean = n / lambda;
+        const theoreticalArrivalVariance = n / (lambda ** 2);
+
+        $("interMean").textContent = formatNumber(interMean);
+        $("interMeanTheory").textContent =
+          formatNumber(theoreticalInterMean);
+        $("interVariance").textContent =
+          formatNumber(interVariance);
+        $("interVarianceTheory").textContent =
+          formatNumber(theoreticalInterVariance);
+
+        $("arrivalMean").textContent = formatNumber(arrivalMean);
+        $("arrivalMeanTheory").textContent =
+          formatNumber(theoreticalArrivalMean);
+        $("arrivalVariance").textContent =
+          formatNumber(arrivalVariance);
+        $("arrivalVarianceTheory").textContent =
+          formatNumber(theoreticalArrivalVariance);
+
+        // Show almost all of the theoretical distribution's mass.
+        const interXMax = -Math.log(0.005) / lambda;
+        const arrivalXMax =
+          (n + 4 * Math.sqrt(n) + 3) / lambda;
+
+        drawHistogram(
+          $("interarrivalChart"),
+          interarrivals,
+          (x) => exponentialPDF(x, lambda),
+          interXMax,
+          "Interarrival times: Exp(λ)"
+        );
+
+        drawHistogram(
+          $("arrivalChart"),
+          nthArrivalTimes,
+          (x) => erlangPDF(x, n, lambda),
+          arrivalXMax,
+          "n-th arrival time: Erlang(n, λ)"
+        );
+
+        setMessage(
+          "poissonMessage",
+          `Simulation completed: ${paths.toLocaleString()} trajectories, ` +
+          `${interarrivals.length.toLocaleString()} interarrival times, ` +
+          `rate λ = ${lambda}, and arrival order n = ${n}. ` +
+          `The empirical values are estimates and will vary slightly ` +
+          `each time the simulation is run.`,
+          "success"
+        );
+      }
+
+      $("runPoisson").addEventListener(
+        "click",
+        runPoissonSimulation
+      );
+
+      // ---------------------------------------------------------
+      // Exercise 2: regression calculations
+      // ---------------------------------------------------------
+
+      function parseDataset(text) {
+        const lines = text.split(/\r?\n/);
+        const points = [];
+        let firstDataLineSeen = false;
+
+        lines.forEach((line, index) => {
+          const trimmed = line.trim();
+
+          if (!trimmed || trimmed.startsWith("#")) return;
+
+          const parts = trimmed.split(/[,\s;]+/);
+          if (parts.length < 2) {
+            throw new Error(
+              `Line ${index + 1}: enter an x and a y value.`
+            );
+          }
+
+          const x = Number(parts[0]);
+          const y = Number(parts[1]);
+
+          if (!Number.isFinite(x) || !Number.isFinite(y)) {
+            // Permit one optional text header before the data.
+            if (!firstDataLineSeen && points.length === 0) {
+              firstDataLineSeen = true;
+              return;
+            }
+
+            throw new Error(
+              `Line ${index + 1}: x and y must be valid numbers.`
+            );
+          }
+
+          firstDataLineSeen = true;
+          points.push({ x, y });
+        });
+
+        if (points.length < 3) {
+          throw new Error(
+            "Enter at least three valid data points."
+          );
+        }
+
+        return points;
+      }
+
+      function solveLinearSystem(matrix, vector) {
+        const n = vector.length;
+        const a = matrix.map(
+          (row, i) => row.slice().concat(vector[i])
+        );
+
+        // Gaussian elimination with partial pivoting.
+        for (let col = 0; col < n; col++) {
+          let pivot = col;
+
+          for (let row = col + 1; row < n; row++) {
+            if (Math.abs(a[row][col]) >
+                Math.abs(a[pivot][col])) {
+              pivot = row;
+            }
+          }
+
+          if (Math.abs(a[pivot][col]) < 1e-12) {
+            throw new Error(
+              "The quadratic model cannot be fitted: " +
+              "the x-values do not provide enough independent information."
+            );
+          }
+
+          [a[col], a[pivot]] = [a[pivot], a[col]];
+
+          const divisor = a[col][col];
+
+          for (let j = col; j <= n; j++) {
+            a[col][j] /= divisor;
+          }
+
+          for (let row = 0; row < n; row++) {
+            if (row === col) continue;
+
+            const factor = a[row][col];
+
+            for (let j = col; j <= n; j++) {
+              a[row][j] -= factor * a[col][j];
+            }
+          }
+        }
+
+        return a.map((row) => row[n]);
+      }
+
+      function fitLinear(points) {
+        const n = points.length;
+        const meanX = sampleMean(points.map((p) => p.x));
+        const meanY = sampleMean(points.map((p) => p.y));
+
+        let sxx = 0;
+        let sxy = 0;
+
+        points.forEach(({ x, y }) => {
+          sxx += (x - meanX) ** 2;
+          sxy += (x - meanX) * (y - meanY);
+        });
+
+        if (sxx < 1e-12) {
+          throw new Error(
+            "All x-values are equal; linear regression is undefined."
+          );
+        }
+
+        const slope = sxy / sxx;
+        const intercept = meanY - slope * meanX;
+
+        return { intercept, slope };
+      }
+
+      function fitQuadratic(points) {
+        const sums = {
+          x: 0,
+          x2: 0,
+          x3: 0,
+          x4: 0,
+          y: 0,
+          xy: 0,
+          x2y: 0
+        };
+
+        points.forEach(({ x, y }) => {
+          const x2 = x * x;
+
+          sums.x += x;
+          sums.x2 += x2;
+          sums.x3 += x2 * x;
+          sums.x4 += x2 * x2;
+          sums.y += y;
+          sums.xy += x * y;
+          sums.x2y += x2 * y;
+        });
+
+        const n = points.length;
+
+        const matrix = [
+          [n, sums.x, sums.x2],
+          [sums.x, sums.x2, sums.x3],
+          [sums.x2, sums.x3, sums.x4]
+        ];
+
+        const vector = [
+          sums.y,
+          sums.xy,
+          sums.x2y
+        ];
+
+        const [a, b, c] =
+          solveLinearSystem(matrix, vector);
+
+        return { intercept: a, linear: b, quadratic: c };
+      }
+
+      function calculateR2(points, predict) {
+        const meanY = sampleMean(points.map((p) => p.y));
+
+        let sse = 0;
+        let sst = 0;
+
+        points.forEach(({ x, y }) => {
+          sse += (y - predict(x)) ** 2;
+          sst += (y - meanY) ** 2;
+        });
+
+        if (sst < 1e-12) {
+          return {
+            r2: NaN,
+            sse,
+            sst
+          };
+        }
+
+        return {
+          r2: 1 - sse / sst,
+          sse,
+          sst
+        };
+      }
+
+      function calculatePearson(points) {
+        const meanX = sampleMean(points.map((p) => p.x));
+        const meanY = sampleMean(points.map((p) => p.y));
+
+        let sxx = 0;
+        let syy = 0;
+        let sxy = 0;
+
+        points.forEach(({ x, y }) => {
+          sxx += (x - meanX) ** 2;
+          syy += (y - meanY) ** 2;
+          sxy += (x - meanX) * (y - meanY);
+        });
+
+        if (sxx < 1e-12 || syy < 1e-12) {
+          return NaN;
+        }
+
+        return sxy / Math.sqrt(sxx * syy);
+      }
+
+      function formatEquation(a, b, c) {
+        const terms = [`${formatNumber(a)}`];
+
+        if (b >= 0) {
+          terms.push(`+ ${formatNumber(b)}x`);
+        } else {
+          terms.push(`− ${formatNumber(Math.abs(b))}x`);
+        }
+
+        if (c >= 0) {
+          terms.push(`+ ${formatNumber(c)}x²`);
+        } else {
+          terms.push(`− ${formatNumber(Math.abs(c))}x²`);
+        }
+
+        return "ŷ = " + terms.join(" ");
+      }
+
+      function calculateRegression() {
+        try {
+          const points = parseDataset(
+            $("regressionData").value
+          );
+
+          const distinctX = new Set(points.map((p) => p.x));
+
+          if (distinctX.size < 3) {
+            throw new Error(
+              "A quadratic regression requires at least three distinct x-values."
+            );
+          }
+
+          const linear = fitLinear(points);
+          const quadratic = fitQuadratic(points);
+
+          const linearFit = calculateR2(
+            points,
+            (x) => linear.intercept + linear.slope * x
+          );
+
+          const quadraticFit = calculateR2(
+            points,
+            (x) =>
+              quadratic.intercept +
+              quadratic.linear * x +
+              quadratic.quadratic * x * x
+          );
+
+          const r = calculatePearson(points);
+          const rSquared = r * r;
+
+          $("quadraticEquation").textContent = formatEquation(
+            quadratic.intercept,
+            quadratic.linear,
+            quadratic.quadratic
+          );
+
+          $("linearEquation").textContent =
+            `ŷ = ${formatNumber(linear.intercept)} ` +
+            `${linear.slope >= 0 ? "+" : "−"} ` +
+            `${formatNumber(Math.abs(linear.slope))}x`;
+
+          $("quadraticR2").textContent =
+            formatNumber(quadraticFit.r2);
+
+          $("linearR2").textContent =
+            formatNumber(linearFit.r2);
+
+          $("pearsonR").textContent = formatNumber(r);
+          $("pearsonR2").textContent =
+            formatNumber(rSquared);
+
+          const difference =
+            quadraticFit.r2 - rSquared;
+
+          const tolerance = 1e-8;
+          let interpretation;
+
+          if (Math.abs(difference) <= tolerance) {
+            interpretation =
+              "For this dataset, quadratic R² and Pearson r² are " +
+              "equal within numerical precision. The quadratic term " +
+              "does not provide a meaningful improvement over the " +
+              "linear fit.";
+          } else if (difference > 0) {
+            interpretation =
+              `Quadratic R² (${formatNumber(quadraticFit.r2)}) is ` +
+              `greater than Pearson r² (${formatNumber(rSquared)}). ` +
+              "The x² term provides additional explanatory power " +
+              "beyond the straight-line relationship.";
+          } else {
+            interpretation =
+              "A numerical difference was detected in the unexpected " +
+              "direction. Check the dataset for numerical instability.";
+          }
+
+          if (Number.isFinite(r)) {
+            interpretation +=
+              ` The Pearson correlation is ${formatNumber(r)}.`;
+          } else {
+            interpretation +=
+              " Pearson correlation is undefined because one variable " +
+              "has zero variance.";
+          }
+
+          $("regressionInterpretation").textContent =
+            interpretation;
+
+          setMessage(
+            "regressionMessage",
+            `Regression completed using ${points.length} data points. ` +
+            `Quadratic coefficients: a = ${formatNumber(quadratic.intercept)}, ` +
+            `b = ${formatNumber(quadratic.linear)}, ` +
+            `c = ${formatNumber(quadratic.quadratic)}.`,
+            "success"
+          );
+
+        } catch (error) {
+          setMessage(
+            "regressionMessage",
+            error.message,
+            "error"
+          );
+        }
+      }
+
+      $("calculateRegression").addEventListener(
+        "click",
+        calculateRegression
+      );
+
+      $("restoreRegression").addEventListener("click", () => {
+        $("regressionData").value =
+          "-3, 9.4\n" +
+          "-2, 4.2\n" +
+          "-1, 1.3\n" +
+          "0, 0.2\n" +
+          "1, 1.1\n" +
+          "2, 4.3\n" +
+          "3, 9.2";
+
+        calculateRegression();
+      });
+
+      $("clearRegression").addEventListener("click", () => {
+        $("regressionData").value = "";
+        $("quadraticEquation").textContent = "—";
+        $("linearEquation").textContent = "—";
+        $("quadraticR2").textContent = "—";
+        $("linearR2").textContent = "—";
+        $("pearsonR").textContent = "—";
+        $("pearsonR2").textContent = "—";
+        $("regressionInterpretation").textContent =
+          "Enter a dataset and press Calculate regression.";
+        setMessage(
+          "regressionMessage",
+          "Dataset cleared."
+        );
+      });
+
+      // Run both examples when the page loads.
+      runPoissonSimulation();
+      calculateRegression();
+
+      // Redraw the Poisson charts if the browser window changes size.
+      let resizeTimer;
+
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(runPoissonSimulation, 180);
+      });
+    })();
+  </script>
+</body>
+</html>
